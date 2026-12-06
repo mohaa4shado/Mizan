@@ -297,12 +297,30 @@ form.addEventListener("submit", async (event) => {
       }
     }
 
-    // Demo success message
+    // Create auth session (demo/local auth)
+    try {
+      const authUser = {
+        username: username.value.trim(),
+        name: username.value.trim(),
+        loginAt: new Date().toISOString()
+      };
+      localStorage.setItem("mizan_auth_session", "1");
+      localStorage.setItem("mizan_auth_token", "mizan-session-" + Date.now());
+      localStorage.setItem("mizan_auth_user", JSON.stringify(authUser));
+      sessionStorage.removeItem("mizan_auth_session");
+    } catch (e) {
+      console.warn("Could not persist auth session.", e);
+    }
 
+    // Demo success message
     showFormMessage(
-       " تم التسجيل بنجاح ",
+       " تم تسجيل الدخول بنجاح ",
       "success"
     );
+
+    setTimeout(() => {
+      window.location.href = "../index.html";
+    }, 700);
 
   } catch (error) {
     showFormMessage(

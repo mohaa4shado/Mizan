@@ -1,0 +1,496 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f8fb" />
+    <title>MIZAN | الإدارة المالية</title>
+    <link rel="icon" href="../pic/Mizan Logo 02.png" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind (utility support) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="../style/number-format.css" />
+    <link rel="stylesheet" href="../style/finance.css" />
+  </head>
+  <body>
+    <main class="fin-shell">
+      <!-- Page Header -->
+      <section class="fin-page-header">
+        <div>
+          <span class="fin-eyebrow">
+            <span class="material-symbols-outlined" style="font-size:18px">account_balance_wallet</span>
+            النظام المالي
+          </span>
+          <h1 class="fin-title">الإدارة المالية</h1>
+          <p class="fin-subtitle">تابع الإيرادات والمصروفات والأرصدة المالية، وأدر المعاملات المالية بتقارير دقيقة وفلاتر تاريخ متقدمة.</p>
+        </div>
+        <div class="fin-header-actions no-print">
+          <button type="button" id="refreshBtn" class="fin-btn fin-btn-secondary">
+            <span class="material-symbols-outlined">refresh</span>
+            <span>تحديث</span>
+          </button>
+          <button type="button" id="addExpenseBtn" class="fin-btn fin-btn-expense">
+            <span class="material-symbols-outlined">remove_circle</span>
+            <span>إضافة مصروف</span>
+          </button>
+          <button type="button" id="addIncomeBtn" class="fin-btn fin-btn-income">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>إضافة إيراد</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Summary Cards -->
+      <section class="fin-summary-grid" aria-label="ملخص مالي">
+        <article class="fin-summary-card card-income">
+          <div class="fin-card-icon">
+            <span class="material-symbols-outlined">trending_up</span>
+          </div>
+          <div class="fin-card-body">
+            <span class="fin-card-label">إجمالي الإيرادات</span>
+            <p class="fin-card-value">
+              <span id="sumIncome">0.00</span>
+              <span class="currency">ج.م</span>
+            </p>
+            <div class="fin-card-indicator positive" id="sumIncomeIndicator">
+              <span class="material-symbols-outlined">trending_up</span>
+              <span>إجمالي وارد</span>
+            </div>
+            <div class="fin-muted" style="margin-top:8px;font-size:.75rem;" id="sumIncomeCount">0 عملية</div>
+          </div>
+        </article>
+
+        <article class="fin-summary-card card-expense">
+          <div class="fin-card-icon">
+            <span class="material-symbols-outlined">trending_down</span>
+          </div>
+          <div class="fin-card-body">
+            <span class="fin-card-label">إجمالي المصروفات</span>
+            <p class="fin-card-value">
+              <span id="sumExpense">0.00</span>
+              <span class="currency">ج.م</span>
+            </p>
+            <div class="fin-card-indicator negative" id="sumExpenseIndicator">
+              <span class="material-symbols-outlined">trending_down</span>
+              <span>إجمالي صادر</span>
+            </div>
+            <div class="fin-muted" style="margin-top:8px;font-size:.75rem;" id="sumExpenseCount">0 عملية</div>
+          </div>
+        </article>
+
+        <article class="fin-summary-card card-profit">
+          <div class="fin-card-icon">
+            <span class="material-symbols-outlined">payments</span>
+          </div>
+          <div class="fin-card-body">
+            <span class="fin-card-label">صافي الربح</span>
+            <p class="fin-card-value">
+              <span id="sumProfit">0.00</span>
+              <span class="currency">ج.م</span>
+            </p>
+            <div class="fin-card-indicator neutral" id="sumProfitIndicator">
+              <span class="material-symbols-outlined">remove</span>
+              <span>متوازن</span>
+            </div>
+            <div class="fin-muted" style="margin-top:8px;font-size:.75rem;" id="sumProfitStatus">وضع إيجابي</div>
+          </div>
+        </article>
+
+        <article class="fin-summary-card card-balance">
+          <div class="fin-card-icon">
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <div class="fin-card-body">
+            <span class="fin-card-label">رصيد الصندوق</span>
+            <p class="fin-card-value">
+              <span id="sumBalance">0.00</span>
+              <span class="currency">ج.م</span>
+            </p>
+            <div class="fin-card-indicator neutral" id="sumBalanceIndicator">
+              <span class="material-symbols-outlined">remove</span>
+              <span>متوازن</span>
+            </div>
+            <div class="fin-muted" style="margin-top:8px;font-size:.75rem;" id="sumBalanceStatus">رصيد متاح</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Filters -->
+      <section class="fin-panel fin-filters-panel no-print" aria-label="فلاتر البحث">
+        <div class="fin-panel-header">
+          <div>
+            <h2 class="fin-panel-title">
+              <span class="material-symbols-outlined">filter_alt</span>
+              البحث والفلاتر
+            </h2>
+            <p class="fin-panel-subtitle">ابحث وفلتر المعاملات حسب التاريخ أو النوع أو الكلمات المفتاحية. يتم تحديث النتائج والملخص تلقائيًا.</p>
+          </div>
+          <div class="fin-active-range" id="activeRangeBadge">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span>الفترة النشطة: <strong id="activeRangeLabel">كل العمليات</strong></span>
+          </div>
+        </div>
+        <div class="fin-panel-body">
+          <div class="fin-filters">
+            <div class="fin-quick-filters" aria-label="فلاتر سريعة">
+              <button type="button" class="fin-chip active" data-quick-filter="all">كل العمليات</button>
+              <button type="button" class="fin-chip" data-quick-filter="today">اليوم</button>
+              <button type="button" class="fin-chip" data-quick-filter="yesterday">أمس</button>
+              <button type="button" class="fin-chip" data-quick-filter="week">هذا الأسبوع</button>
+              <button type="button" class="fin-chip" data-quick-filter="month">هذا الشهر</button>
+              <button type="button" class="fin-chip" data-quick-filter="lastMonth">الشهر الماضي</button>
+              <button type="button" class="fin-chip" data-quick-filter="year">هذه السنة</button>
+            </div>
+
+            <div class="fin-filter-grid">
+              <div class="fin-filter-group">
+                <label for="filterMode">نوع فلتر التاريخ</label>
+                <select id="filterMode" class="fin-select">
+                  <option value="all">كل الفترات</option>
+                  <option value="specific">تاريخ محدد</option>
+                  <option value="dayMonthYear">يوم / شهر / سنة</option>
+                  <option value="month">شهر</option>
+                  <option value="year">سنة</option>
+                  <option value="range">نطاق تاريخ مخصص</option>
+                </select>
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupSpecificDate">
+                <label for="filterSpecificDate">تاريخ محدد</label>
+                <input type="date" id="filterSpecificDate" class="fin-input" />
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupDay">
+                <label for="filterDay">اليوم</label>
+                <select id="filterDay" class="fin-select"></select>
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupMonth">
+                <label for="filterMonth">الشهر</label>
+                <select id="filterMonth" class="fin-select"></select>
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupYear">
+                <label for="filterYear">السنة</label>
+                <select id="filterYear" class="fin-select"></select>
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupRangeStart">
+                <label for="filterRangeStart">من تاريخ</label>
+                <input type="date" id="filterRangeStart" class="fin-input" />
+              </div>
+
+              <div class="fin-filter-group hidden" id="groupRangeEnd">
+                <label for="filterRangeEnd">إلى تاريخ</label>
+                <input type="date" id="filterRangeEnd" class="fin-input" />
+              </div>
+
+              <div class="fin-filter-group">
+                <label for="filterType">نوع المعاملة</label>
+                <select id="filterType" class="fin-select">
+                  <option value="all">الكل (إيرادات ومصروفات)</option>
+                  <option value="income">الإيرادات فقط</option>
+                  <option value="expense">المصروفات فقط</option>
+                </select>
+              </div>
+
+              <div class="fin-filter-group">
+                <label for="filterSort">ترتيب النتائج</label>
+                <select id="filterSort" class="fin-select">
+                  <option value="date_desc">الأحدث تاريخًا</option>
+                  <option value="date_asc">الأقدم تاريخًا</option>
+                  <option value="amount_desc">الأعلى مبلغًا</option>
+                  <option value="amount_asc">الأقل مبلغًا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fin-filter-actions">
+              <button type="button" id="resetFiltersBtn" class="fin-btn fin-btn-secondary fin-btn-sm">
+                <span class="material-symbols-outlined">restart_alt</span>
+                <span>إعادة ضبط الفلاتر</span>
+              </button>
+              <span class="fin-muted" style="font-size:.82rem;">يمكنك الجمع بين فلتر التاريخ ونوع المعاملة والبحث النصي.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Charts -->
+      <section class="fin-charts-grid" aria-label="التحليلات المالية">
+        <article class="fin-panel" style="margin-bottom:0;">
+          <div class="fin-panel-header">
+            <div>
+              <h2 class="fin-panel-title">
+                <span class="material-symbols-outlined">bar_chart</span>
+                الإيرادات مقابل المصروفات
+              </h2>
+              <p class="fin-panel-subtitle">مقارنة شهرية بين إجمالي الإيرادات والمصروفات حسب الفترة المحددة.</p>
+            </div>
+            <div class="fin-chart-legend">
+              <span class="fin-legend-item"><span class="fin-legend-dot income"></span>الإيرادات</span>
+              <span class="fin-legend-item"><span class="fin-legend-dot expense"></span>المصروفات</span>
+            </div>
+          </div>
+          <div class="fin-panel-body">
+            <div class="fin-chart-wrap">
+              <canvas id="incomeExpenseChart" aria-label="رسم بياني للإيرادات والمصروفات" role="img"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="fin-panel" style="margin-bottom:0;">
+          <div class="fin-panel-header">
+            <div>
+              <h2 class="fin-panel-title">
+                <span class="material-symbols-outlined">show_chart</span>
+                صافي الربح الشهري
+              </h2>
+              <p class="fin-panel-subtitle">تحليل صافي الربح (الإيرادات - المصروفات) خلال الأشهر.</p>
+            </div>
+            <div class="fin-chart-legend">
+              <span class="fin-legend-item"><span class="fin-legend-dot profit"></span>صافي الربح</span>
+            </div>
+          </div>
+          <div class="fin-panel-body">
+            <div class="fin-chart-wrap">
+              <canvas id="profitChart" aria-label="رسم بياني لصافي الربح" role="img"></canvas>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Transactions Table -->
+      <section class="fin-panel" id="transactionsPanel" style="margin-top:1.5rem;" aria-label="سجل المعاملات">
+        <div class="fin-panel-header">
+          <div>
+            <h2 class="fin-panel-title">
+              <span class="material-symbols-outlined">receipt_long</span>
+              سجل المعاملات المالية
+            </h2>
+            <p class="fin-panel-subtitle">عرض وإدارة جميع المعاملات المالية مع إمكانية البحث والتعديل والحذف.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+            <span class="fin-active-range" id="resultsBadge">0 نتيجة</span>
+            <button type="button" id="exportExcelBtn" class="fin-btn fin-btn-secondary fin-btn-sm no-print">
+              <span class="material-symbols-outlined">download</span>
+              <span>تصدير Excel</span>
+            </button>
+            <button type="button" id="printReportBtn" class="fin-btn fin-btn-secondary fin-btn-sm no-print">
+              <span class="material-symbols-outlined">print</span>
+              <span>طباعة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fin-table-controls no-print">
+          <div class="fin-search-wrap">
+            <span class="material-symbols-outlined">search</span>
+            <input type="search" id="filterSearch" class="fin-input fin-search-input" placeholder="ابحث بالوصف، رقم المعاملة، العميل، رقم القضية..." autocomplete="off" />
+          </div>
+          <div class="fin-table-controls-left">
+            <span class="fin-muted" style="font-size:.82rem;">يتم التحديث تلقائيًا عند تغيير أي فلتر</span>
+          </div>
+        </div>
+
+        <div class="fin-table-wrap">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>رقم المعاملة</th>
+                <th>الوصف</th>
+                <th>النوع</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th>طريقة الدفع</th>
+                <th>القضية</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <!-- Rows rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fin-pagination">
+          <div class="fin-pagination-info" id="paginationInfo">عرض 0–0 من 0 معاملة</div>
+          <div class="fin-pagination-controls" id="paginationControls"></div>
+        </div>
+      </section>
+    </main>
+    <!-- Add/Edit Transaction Modal -->
+    <div class="fin-modal-overlay" id="txModalOverlay" aria-hidden="true">
+      <div class="fin-modal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+        <div class="fin-modal-header">
+          <div>
+            <h2 class="fin-modal-title" id="txModalTitle">إضافة معاملة جديدة</h2>
+            <p class="fin-modal-subtitle" id="txModalSubtitle">أدخل بيانات المعاملة المالية بدقة ليتم حفظها في السجل.</p>
+          </div>
+          <button type="button" class="fin-modal-close" id="closeTxModal" aria-label="إغلاق">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <form id="txForm" novalidate>
+          <div class="fin-modal-body">
+            <input type="hidden" id="txId" />
+
+            <div class="fin-form-grid">
+              <div class="fin-form-group">
+                <label class="fin-label" for="txType">نوع المعاملة <span class="req">*</span></label>
+                <select id="txType" class="fin-select" required>
+                  <option value="income">إيراد</option>
+                  <option value="expense">مصروف</option>
+                </select>
+                <div class="fin-error-text" id="txTypeError"></div>
+              </div>
+
+              <div class="fin-form-group">
+                <label class="fin-label" for="txDate">تاريخ المعاملة <span class="req">*</span></label>
+                <input type="date" id="txDate" class="fin-input" required />
+                <div class="fin-error-text" id="txDateError"></div>
+              </div>
+
+              <div class="fin-form-group full">
+                <label class="fin-label" for="txDescription">وصف المعاملة <span class="req">*</span></label>
+                <input type="text" id="txDescription" class="fin-input" placeholder="مثال: أتعاب قضية، إيجار المكتب..." required maxlength="200" />
+                <div class="fin-error-text" id="txDescriptionError"></div>
+              </div>
+
+              <div class="fin-form-group">
+                <label class="fin-label" for="txAmount">المبلغ (ج.م) <span class="req">*</span></label>
+                <input type="number" id="txAmount" class="fin-input" placeholder="0.00" min="0.01" step="0.01" required />
+                <div class="fin-error-text" id="txAmountError"></div>
+              </div>
+
+              <div class="fin-form-group">
+                <label class="fin-label" for="txPaymentMethod">طريقة الدفع <span class="req">*</span></label>
+                <select id="txPaymentMethod" class="fin-select" required>
+                  <option value="cash">نقدًا</option>
+                  <option value="bank">تحويل بنكي</option>
+                  <option value="check">شيك</option>
+                  <option value="other">أخرى</option>
+                </select>
+                <div class="fin-error-text" id="txPaymentMethodError"></div>
+              </div>
+
+              <div class="fin-form-group">
+                <label class="fin-label" for="txClient">العميل (اختياري)</label>
+                <input type="text" id="txClient" class="fin-input" placeholder="اسم العميل المرتبط" maxlength="120" />
+                <div class="fin-form-hint">اتركه فارغًا إذا لم تكن المعاملة مرتبطة بعميل.</div>
+              </div>
+
+              <div class="fin-form-group">
+                <label class="fin-label" for="txCaseNumber">رقم القضية (اختياري)</label>
+                <input type="text" id="txCaseNumber" class="fin-input" placeholder="رقم القضية المرتبطة" maxlength="80" />
+                <div class="fin-form-hint">اختياري — لربط المعاملة بقضية محددة.</div>
+              </div>
+
+              <div class="fin-form-group full">
+                <label class="fin-label" for="txNotes">ملاحظات</label>
+                <textarea id="txNotes" class="fin-input fin-textarea" placeholder="أي ملاحظات إضافية..." maxlength="500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="fin-modal-footer">
+            <button type="submit" class="fin-btn fin-btn-primary">
+              <span class="material-symbols-outlined">save</span>
+              <span>حفظ المعاملة</span>
+            </button>
+            <button type="button" class="fin-btn fin-btn-secondary" id="cancelTxModal">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="fin-modal-overlay" id="detailsOverlay" aria-hidden="true">
+      <div class="fin-modal fin-modal-sm" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+        <div class="fin-modal-header">
+          <div>
+            <h2 class="fin-modal-title" id="detailsTitle">تفاصيل المعاملة</h2>
+            <p class="fin-modal-subtitle">عرض كامل بيانات المعاملة المالية.</p>
+          </div>
+          <button type="button" class="fin-modal-close" id="closeDetailsModal" aria-label="إغلاق">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="fin-modal-body">
+          <div class="fin-details-grid">
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">رقم المعاملة</span>
+              <span class="fin-detail-value" id="detailId">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">التاريخ</span>
+              <span class="fin-detail-value" id="detailDate">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">نوع المعاملة</span>
+              <span class="fin-detail-value" id="detailType">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">المبلغ</span>
+              <span class="fin-detail-value" id="detailAmount">-</span>
+            </div>
+            <div class="fin-detail-item full">
+              <span class="fin-detail-label">الوصف</span>
+              <span class="fin-detail-value" id="detailDescription">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">طريقة الدفع</span>
+              <span class="fin-detail-value" id="detailPayment">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">العميل</span>
+              <span class="fin-detail-value" id="detailClient">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">رقم القضية</span>
+              <span class="fin-detail-value" id="detailCase">-</span>
+            </div>
+            <div class="fin-detail-item">
+              <span class="fin-detail-label">تاريخ الإنشاء</span>
+              <span class="fin-detail-value" id="detailCreated">-</span>
+            </div>
+            <div class="fin-detail-item full">
+              <span class="fin-detail-label">ملاحظات</span>
+              <span class="fin-detail-value" id="detailNotes">-</span>
+            </div>
+          </div>
+        </div>
+        <div class="fin-modal-footer">
+          <button type="button" class="fin-btn fin-btn-primary" id="detailEditBtn">
+            <span class="material-symbols-outlined">edit</span>
+            <span>تعديل المعاملة</span>
+          </button>
+          <button type="button" class="fin-btn fin-btn-secondary" id="closeDetailsBtn">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="fin-toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+    <script src="../script/number-utils.js"></script>
+    <script src="../script/mizan-data.js"></script>
+    <script src="../script/finance.js"></script>
+    <script src="../script/unified-navbar.js"></script>
+  </body>
+</html>

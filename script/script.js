@@ -83,6 +83,8 @@
     clients: "members",
     cases: "mizan_cases",
     sessions: "mizan-sessions-list",
+    finance: "mizan_finance_transactions",
+    financeLegacy: "ninja-financial-data",
   };
 
   function safeParse(raw, fallback) {
@@ -160,10 +162,16 @@
     if (current === 0 && previous === 0) {
       return { label: "0%", icon: "trending_flat", state: "neutral", title: "لا يوجد تغيير (0 هذا الأسبوع، 0 الأسبوع الماضي)" };
     }
-    if (previous === 0 && current > 0) {
-      return { label: "جديد", icon: "trending_up", state: "up", title: `زيادة جديدة: ${current} هذا الأسبوع مقابل 0 الأسبوع الماضي` };
+    if (previous === 0 && current !== 0) {
+      const up = current > 0;
+      return {
+        label: "جديد",
+        icon: up ? "trending_up" : "trending_down",
+        state: up ? "up" : "down",
+        title: `${up ? "زيادة" : "انخفاض"} جديد: ${current} هذا الأسبوع مقابل 0 الأسبوع الماضي`
+      };
     }
-    const pct = ((current - previous) / previous) * 100;
+    const pct = ((current - previous) / Math.abs(previous)) * 100;
     const rounded = Math.round(pct * 10) / 10;
     const abs = Math.abs(rounded);
     const formatted = Number.isInteger(abs) ? String(abs) : abs.toFixed(1);
@@ -321,6 +329,56 @@
     setBadge("clientsChangeBadge", "clientsChangeIcon", "clientsChangePercent", change);
   }
 
+  function formatMoney(value) {
+    if (window.MizanFinanceStore && typeof window.MizanFinanceStore.formatMoney === "function") {
+      return window.MizanFinanceStore.formatMoney(value);
+    }
+    var num = Number(value) || 0;
+    try { return num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    catch (e) { return String(num.toFixed(2)); }
+  }
+
+  function getProfitStats() {
+    if (window.MizanFinanceStore && typeof window.MizanFinanceStore.getDashboardProfitStats === "function") {
+      return window.MizanFinanceStore.getDashboardProfitStats(new Date());
+    }
+    // Defensive fallback (same formula): read transactions directly.
+    var raw = safeParse(localStorage.getItem(KEYS.finance), null);
+    if (!Array.isArray(raw)) raw = safeParse(localStorage.getItem(KEYS.financeLegacy), []);
+    var list = Array.isArray(raw) ? raw : [];
+    var total = 0, thisWeek = 0, lastWeek = 0;
+    var ranges = getWeekRanges(new Date());
+    list.forEach(function (t) {
+      if (!t || typeof t !== "object") return;
+      var type = t.type === "expense" ? "expense" : (t.type === "income" ? "income" : null);
+      if (!type) return;
+      var status = String(t.status || t.state || "").trim().toLowerCase();
+      if (t.deleted === true || t.isDeleted === true || status === "deleted" || status === "cancelled" || status === "canceled" || status === "void") return;
+      var amt = Number(t.amount);
+      if (!isFinite(amt) || amt < 0) return;
+      var signed = (type === "income" ? 1 : -1) * amt;
+      total += signed;
+      var d = parseDate(t.date);
+      if (!d) return;
+      var day = startOfDay(d);
+      if (inRange(day, ranges.thisWeekStart, ranges.thisWeekEnd)) thisWeek += signed;
+      else if (inRange(day, ranges.prevWeekStart, ranges.prevWeekEnd)) lastWeek += signed;
+    });
+    return { total: total, thisWeek: thisWeek, lastWeek: lastWeek };
+  }
+
+  function updateProfitsCard(stats) {
+    var totalEl = document.getElementById("profitsTotal");
+    var thisEl = document.getElementById("profitsThisWeek");
+    var lastEl = document.getElementById("profitsLastWeek");
+    if (totalEl) totalEl.textContent = formatMoney(stats.total);
+    if (thisEl) thisEl.textContent = formatMoney(stats.thisWeek);
+    if (lastEl) lastEl.textContent = formatMoney(stats.lastWeek);
+
+    var change = getChange(stats.thisWeek, stats.lastWeek);
+    setBadge("profitsChangeBadge", "profitsChangeIcon", "profitsChangePercent", change);
+  }
+
   function renderDashboardStats() {
     // Only run on dashboard where cards exist
     if (!document.getElementById("dashboardClientsCard")) return;
@@ -332,12 +390,17 @@
     const ranges = getWeekRanges(new Date());
     updateCard("cases", getCasesStats(ranges));
     updateCard("sessions", getSessionsStats(ranges));
+
+    // Total Profits card (from centralized finance store / actual transactions)
+    if (document.getElementById("dashboardProfitsCard")) {
+      updateProfitsCard(getProfitStats());
+    }
   }
 
   function init() {
     renderDashboardStats();
     window.addEventListener("storage", (e) => {
-      if (!e || [KEYS.clients, KEYS.cases, KEYS.sessions].includes(e.key)) {
+      if (!e || [KEYS.clients, KEYS.cases, KEYS.sessions, KEYS.finance, KEYS.financeLegacy].includes(e.key)) {
         renderDashboardStats();
       }
     });

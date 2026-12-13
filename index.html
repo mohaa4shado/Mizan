@@ -442,10 +442,13 @@
           </a>
 
           
-          <!-- Explained Questions Card - 4 -->
-
-          <!-- <div
-            class="group relative overflow-hidden bg-white p-6 rounded-2xl shadow-sm border border-sky-100/50 transition-all hover:shadow-xl hover:shadow-primary-container/5 hover:-translate-y-1 duration-300"
+          <!-- Total Profits Card - 4 -->
+          <a
+            href="pages/account.html"
+            id="dashboardProfitsCard"
+            data-dashboard-card="profits"
+            title="عرض صفحة المالية والحسابات"
+            class="group relative block overflow-hidden bg-white p-6 rounded-2xl shadow-sm border border-sky-100/50 transition-all hover:shadow-xl hover:shadow-primary-container/5 hover:-translate-y-1 duration-300 cursor-pointer"
           >
             <div
               class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/5 rounded-full blur-2xl group-hover:bg-primary-container/10 transition-colors"
@@ -455,27 +458,26 @@
                 <div
                   class="p-3 bg-sky-50 text-primary-fixed-dim rounded-xl group-hover:bg-primary-fixed-dim group-hover:text-white transition-all duration-300"
                 >
-                   <span class="material-symbols-outlined text-2xl group-hover:text-white transition-colors duration-300">
+                  <span class="material-symbols-outlined text-2xl group-hover:text-white transition-colors duration-300">
                     payments
-                    </span>
+                  </span>
                 </div>
                 <div
-                  class="bg-emerald-50 text-emerald-600 px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1"
+                  id="profitsChangeBadge"
+                  class="bg-slate-100 text-slate-600 px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1"
+                  title="نسبة التغير مقارنة بالأسبوع الماضي"
                 >
-                  <span class="material-symbols-outlined text-sm"
-                    >trending_up</span
-                  >
-                  0%
+                  <span id="profitsChangeIcon" class="material-symbols-outlined text-sm">trending_flat</span>
+                  <span id="profitsChangePercent">0%</span>
                 </div>
               </div>
               <div class="mb-6">
                 <p class="text-on-surface-variant text-sm font-bold mb-1">
                   إجمالي الأرباح
                 </p>
-                <h3
-                  class="text-3xl font-black text-on-background tracking-tight"
-                >
-                  0
+                <h3 class="text-3xl font-black text-on-background tracking-tight">
+                  <span id="profitsTotal">0.00</span>
+                  <span class="text-base font-bold text-slate-400">ج.م</span>
                 </h3>
               </div>
               <div
@@ -484,24 +486,20 @@
                 <div
                   class="flex flex-col items-center justify-center bg-sky-100/50 w-24 h-14 rounded-md"
                 >
-                  <span class="text-slate-400 font-medium text-[10px]"
-                    >هذا الأسبوع</span
-                  >
-                  <span class="text-primary-fixed-dim font-bold">0</span>
+                  <span class="text-slate-400 font-medium text-[10px]">هذا الأسبوع</span>
+                  <span id="profitsThisWeek" class="text-primary-fixed-dim font-bold">0.00</span>
                 </div>
                 <div class="w-px h-6 bg-sky-100"></div>
                 <div
                   class="flex flex-col items-center justify-center bg-orange-50 w-24 h-14 rounded-md"
                 >
-                  <span class="text-slate-400 font-medium text-[10px]"
-                    >الأسبوع الماضي</span
-                  >
-                  <span class="text-slate-500 font-bold">0</span>
+                  <span class="text-slate-400 font-medium text-[10px]">الأسبوع الماضي</span>
+                  <span id="profitsLastWeek" class="text-slate-500 font-bold">0.00</span>
                 </div>
               </div>
             </div>
-          </div>
-        </section> -->
+          </a>
+        </section>
 
       
 
@@ -556,6 +554,7 @@
     </button> -->
 
     <!-- Scripts -->
+    <script src="script/finance-store.js"></script>
     <script src="script/script.js"></script>
     <script src="script/notifications.js"></script>
     <script>

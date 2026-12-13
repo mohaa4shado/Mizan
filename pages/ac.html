@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f8fb" />
+  <title>MIZAN | الحساب الشخصي</title>
+  <link rel="icon" href="../pic/Mizan Logo 02.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../style/ac-dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" title="العودة للرئيسية">
+        <img src="../pic/Mizan Logo 02.png" alt="MIZAN" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">MIZAN</span>
+          <span class="brand-sub">الحساب الشخصي</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a href="../index.html" class="topbar-link">
+          <span class="material-symbols-outlined">home</span>
+          <span class="hide-mobile">الرئيسية</span>
+        </a>
+        <button id="logoutBtnTop" class="btn btn-ghost-danger" type="button">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="hide-mobile">تسجيل الخروج</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Page heading -->
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">لوحة الحساب</p>
+        <h1 class="page-title">مرحباً، <span id="heroName" class="text-accent">...</span></h1>
+        <p class="page-subtitle">أدر معلوماتك الشخصية وأمان حسابك من مكان واحد.</p>
+      </div>
+      <div class="hero-badge" id="accountStatusBadge">
+        <span class="status-dot"></span>
+        <span id="accountStatusText">حساب نشط</span>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Sidebar / Profile Overview -->
+      <aside class="profile-card card">
+        <div class="profile-cover"></div>
+        <div class="profile-card-body">
+          <div class="avatar-wrap">
+            <div class="avatar" id="avatarPreview">
+              <span id="avatarInitials">M</span>
+              <img id="avatarImage" alt="صورة الملف الشخصي" class="hidden" />
+            </div>
+            <label class="avatar-upload-btn" for="avatarInput" title="تغيير الصورة">
+              <span class="material-symbols-outlined">photo_camera</span>
+            </label>
+            <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+          </div>
+
+          <h2 class="profile-name" id="profileName">—</h2>
+          <p class="profile-email" id="profileEmail">—</p>
+
+          <div class="profile-meta">
+            <div class="meta-row">
+              <span class="meta-label"><span class="material-symbols-outlined">badge</span>معرّف الحساب</span>
+              <span class="meta-value meta-id" id="profileId">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label"><span class="material-symbols-outlined">calendar_month</span>تاريخ التسجيل</span>
+              <span class="meta-value" id="profileCreatedAt">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label"><span class="material-symbols-outlined">schedule</span>آخر تسجيل دخول</span>
+              <span class="meta-value" id="profileLastLogin">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label"><span class="material-symbols-outlined">verified_user</span>حالة الحساب</span>
+              <span class="meta-value"><span class="pill pill-success" id="profileStatusPill">نشط</span></span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button id="removeAvatarBtn" type="button" class="btn btn-light btn-block">
+              <span class="material-symbols-outlined">delete</span>
+              إزالة الصورة
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="main-column">
+        <!-- Tabs / Section nav -->
+        <div class="section-nav card">
+          <button class="section-tab active" data-section="personal">
+            <span class="material-symbols-outlined">person</span>
+            <span>المعلومات الشخصية</span>
+          </button>
+          <button class="section-tab" data-section="security">
+            <span class="material-symbols-outlined">lock</span>
+            <span>أمان الحساب</span>
+          </button>
+          <button class="section-tab" data-section="activity">
+            <span class="material-symbols-outlined">history</span>
+            <span>نشاط الحساب</span>
+          </button>
+          <button class="section-tab" data-section="settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span>الإعدادات</span>
+          </button>
+        </div>
+
+        <!-- Personal Information -->
+        <section class="card section-panel" id="section-personal">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><span class="material-symbols-outlined">person</span>المعلومات الشخصية</h3>
+              <p class="card-subtitle">عرض وتعديل بياناتك الشخصية. سيتم حفظ التغييرات على حسابك.</p>
+            </div>
+            <div class="card-header-actions">
+              <button id="editProfileBtn" type="button" class="btn btn-primary">
+                <span class="material-symbols-outlined">edit</span>
+                تعديل البيانات
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="profileForm" novalidate>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="fullNameInput">الاسم الكامل</label>
+                  <input id="fullNameInput" type="text" class="field-input" placeholder="الاسم الكامل" disabled />
+                  <p class="field-error hidden" id="fullNameError"></p>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="emailInput">البريد الإلكتروني</label>
+                  <input id="emailInput" type="email" class="field-input" placeholder="name@example.com" dir="ltr" disabled />
+                  <p class="field-error hidden" id="emailError"></p>
+                  <p class="field-hint" id="emailHint">عند تغيير البريد الإلكتروني قد يُطلب منك التحقق منه لاحقاً.</p>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">معرّف الحساب</label>
+                  <input id="accountIdInput" type="text" class="field-input field-input-readonly" dir="ltr" disabled readonly />
+                  <p class="field-hint">المعرّف ثابت ولا يمكن تغييره.</p>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">تاريخ إنشاء الحساب</label>
+                  <input id="createdAtInput" type="text" class="field-input field-input-readonly" disabled readonly />
+                </div>
+              </div>
+
+              <div id="profileFormMessage" class="inline-message hidden" role="status" aria-live="polite"></div>
+
+              <div class="form-actions" id="profileFormActions">
+                <button type="submit" id="saveProfileBtn" class="btn btn-primary" disabled>
+                  <span class="material-symbols-outlined">save</span>
+                  <span id="saveProfileBtnText">حفظ التغييرات</span>
+                </button>
+                <button type="button" id="cancelEditBtn" class="btn btn-light" disabled>
+                  إلغاء
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Security -->
+        <section class="card section-panel hidden" id="section-security">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><span class="material-symbols-outlined">lock</span>أمان الحساب</h3>
+              <p class="card-subtitle">قم بتغيير كلمة المرور لحماية حسابك.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="passwordForm" class="security-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="currentPassword">كلمة المرور الحالية</label>
+                <div class="input-password-wrap">
+                  <input id="currentPassword" type="password" class="field-input" autocomplete="current-password" dir="ltr" />
+                  <button type="button" class="password-toggle" data-toggle="currentPassword" aria-label="إظهار كلمة المرور"><span class="material-symbols-outlined">visibility</span></button>
+                </div>
+                <p class="field-error hidden" id="currentPasswordError"></p>
+              </div>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="newPassword">كلمة المرور الجديدة</label>
+                  <div class="input-password-wrap">
+                    <input id="newPassword" type="password" class="field-input" autocomplete="new-password" dir="ltr" />
+                    <button type="button" class="password-toggle" data-toggle="newPassword" aria-label="إظهار كلمة المرور"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                  <p class="field-error hidden" id="newPasswordError"></p>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="confirmNewPassword">تأكيد كلمة المرور الجديدة</label>
+                  <div class="input-password-wrap">
+                    <input id="confirmNewPassword" type="password" class="field-input" autocomplete="new-password" dir="ltr" />
+                    <button type="button" class="password-toggle" data-toggle="confirmNewPassword" aria-label="إظهار كلمة المرور"><span class="material-symbols-outlined">visibility</span></button>
+                  </div>
+                  <p class="field-error hidden" id="confirmNewPasswordError"></p>
+                </div>
+              </div>
+              <div class="password-rules">
+                <span class="material-symbols-outlined">info</span>
+                <span>يجب أن تكون كلمة المرور 8 أحرف على الأقل وتحتوي على حروف وأرقام.</span>
+              </div>
+              <div id="passwordFormMessage" class="inline-message hidden" role="status" aria-live="polite"></div>
+              <div class="form-actions">
+                <button type="submit" id="changePasswordBtn" class="btn btn-primary">
+                  <span class="material-symbols-outlined">key</span>
+                  <span id="changePasswordBtnText">تحديث كلمة المرور</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Activity -->
+        <section class="card section-panel hidden" id="section-activity">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><span class="material-symbols-outlined">history</span>نشاط الحساب</h3>
+              <p class="card-subtitle">آخر الأنشطة المرتبطة بحسابك على هذا الجهاز.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="activityList" class="activity-list">
+              <!-- rendered by JS -->
+            </div>
+            <div id="activityEmpty" class="empty-state hidden">
+              <span class="material-symbols-outlined">inbox</span>
+              <p>لا يوجد نشاط مسجل بعد.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="card section-panel hidden" id="section-settings">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><span class="material-symbols-outlined">settings</span>إعدادات الحساب</h3>
+              <p class="card-subtitle">إدارة التفضيلات الشخصية الخاصة بك.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="settings-list">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-title">الوضع الداكن</span>
+                  <span class="setting-desc">تفعيل المظهر الداكن للوحة الحساب.</span>
+                </div>
+                <button type="button" class="toggle-switch" id="darkModeToggle" role="switch" aria-checked="false" aria-label="الوضع الداكن">
+                  <span class="toggle-knob"></span>
+                </button>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-title">إشعارات داخل التطبيق</span>
+                  <span class="setting-desc">عرض إشعارات عند حفظ التغييرات والإجراءات المهمة.</span>
+                </div>
+                <button type="button" class="toggle-switch" id="notifToggle" role="switch" aria-checked="true" aria-label="الإشعارات">
+                  <span class="toggle-knob"></span>
+                </button>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-title">تذكر البريد الإلكتروني عند تسجيل الدخول</span>
+                  <span class="setting-desc">يتم حفظ البريد الإلكتروني محلياً لتسهيل تسجيل الدخول القادم.</span>
+                </div>
+                <div class="setting-meta-pill" id="rememberEmailStatus">—</div>
+              </div>
+            </div>
+
+            <div class="danger-zone">
+              <div>
+                <h4 class="danger-title">تسجيل الخروج</h4>
+                <p class="danger-desc">إنهاء الجلسة الحالية على هذا المتصفح.</p>
+              </div>
+              <button id="logoutBtn" type="button" class="btn btn-danger">
+                <span class="material-symbols-outlined">logout</span>
+                تسجيل الخروج
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="../script/auth.js"></script>
+  <script src="../script/ac-dashboard.js"></script>
+</body>
+</html>

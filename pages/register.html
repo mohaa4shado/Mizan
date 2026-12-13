@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e4f2f5">
+    <title>MIZAN | إنشاء حساب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="../pic/Mizan Logo 02.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style/ac.css">
+</head>
+<body class="min-h-screen">
+    <main class="min-h-screen grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Welcome Section -->
+        <section class="left-panel md:col-span-4 min-h-[180px] md:min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="relative z-10 text-center px-8">
+                <img src="../pic/Mizan Logo 02.png" alt="MIZAN" class="w-28 h-28 object-contain mx-auto mb-6 drop-shadow-xl" />
+                <h1 class="text-2xl md:text-3xl font-bold tracking-[0.25em] text-gray-800 mb-3">Welcome!</h1>
+                <p class="text-sm text-gray-700/80 leading-7 max-w-xs mx-auto">أنشئ حسابك لإدارة أعمالك والوصول إلى لوحة حسابك الشخصية بأمان.</p>
+            </div>
+        </section>
+
+        <!-- Right Create Account Section -->
+        <section class="right-panel md:col-span-8 min-h-screen flex items-center justify-center px-6 py-12">
+            <div class="w-full max-w-[520px]">
+                <div class="mb-8 text-center">
+                    <p class="text-xs tracking-[0.35em] text-[#073d63]/70 mb-2 uppercase">Mizan Account</p>
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-[0.12em] text-gray-950">إنشاء حساب جديد</h2>
+                    <p class="text-sm text-gray-600 mt-3">أدخل بياناتك لإنشاء حسابك الشخصي</p>
+                </div>
+
+                <!-- Social Buttons (decorative / future integration) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <button type="button" id="googleSignupBtn" class="social-btn flex items-center justify-center gap-3 border border-white/80 bg-white/20 rounded-lg py-3 hover:bg-white/45 transition" title="قريباً">
+                        <span class="text-2xl font-bold" style="background:conic-gradient(#4285F4 0deg 90deg,#34A853 90deg 180deg,#FBBC05 180deg 270deg,#EA4335 270deg);-webkit-background-clip:text;background-clip:text;color:transparent">G</span>
+                        <span class="text-sm tracking-wide">Google</span>
+                    </button>
+                    <button type="button" id="facebookSignupBtn" class="social-btn flex items-center justify-center gap-3 border border-white/80 bg-white/20 rounded-lg py-3 hover:bg-white/45 transition" title="قريباً">
+                        <span class="bg-[#4267B2] text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm">f</span>
+                        <span class="text-sm tracking-wide">Facebook</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-4 mb-7">
+                    <div class="h-px flex-1 bg-gray-500/30"></div>
+                    <span class="text-sm tracking-widest text-gray-600">أو</span>
+                    <div class="h-px flex-1 bg-gray-500/30"></div>
+                </div>
+
+                <form id="registerForm" class="space-y-5" novalidate>
+                    <div>
+                        <label for="fullName" class="field-label">الاسم الكامل</label>
+                        <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="مثال: أحمد محمد" required class="form-input w-full py-3 text-sm tracking-wide" />
+                        <p id="fullNameError" class="field-error hidden"></p>
+                    </div>
+
+                    <div>
+                        <label for="email" class="field-label">البريد الإلكتروني</label>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required class="form-input w-full py-3 text-sm tracking-wide" dir="ltr" />
+                        <p id="emailError" class="field-error hidden"></p>
+                    </div>
+
+                    <div>
+                        <label for="password" class="field-label">كلمة المرور</label>
+                        <div class="relative">
+                            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل (حروف وأرقام)" required class="form-input w-full py-3 pl-10 pr-2 text-sm tracking-wide" dir="ltr" />
+                            <button type="button" class="password-toggle-btn" data-toggle="password" aria-label="إظهار كلمة المرور">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <p id="passwordError" class="field-error hidden"></p>
+                        <div class="mt-2">
+                            <div class="h-1.5 w-full rounded-full bg-gray-300/60 overflow-hidden">
+                                <div id="passwordStrengthBar" class="h-full w-0 rounded-full transition-all duration-300 bg-rose-400"></div>
+                            </div>
+                            <p id="passwordStrengthText" class="mt-1 text-xs text-gray-600">قوة كلمة المرور: —</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword" class="field-label">تأكيد كلمة المرور</label>
+                        <div class="relative">
+                            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="أعد إدخال كلمة المرور" required class="form-input w-full py-3 pl-10 pr-2 text-sm tracking-wide" dir="ltr" />
+                            <button type="button" class="password-toggle-btn" data-toggle="confirmPassword" aria-label="إظهار كلمة المرور">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <p id="confirmPasswordError" class="field-error hidden"></p>
+                    </div>
+
+                    <p id="formMessage" class="form-message hidden" role="status" aria-live="polite"></p>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-[#073d63] hover:bg-[#052e4b] text-white rounded-lg py-3.5 tracking-widest transition duration-300 font-semibold flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed">
+                        <span id="submitBtnText">إنشاء الحساب</span>
+                        <svg id="submitSpinner" class="hidden animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path></svg>
+                    </button>
+                </form>
+
+                <p class="text-center mt-7 tracking-wide text-sm md:text-base text-gray-700">
+                    لديك حساب بالفعل؟
+                    <a href="../LogIn/login.html" class="text-[#1683c5] font-semibold hover:underline">تسجيل الدخول</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="../script/auth.js"></script>
+    <script src="../script/register.js"></script>
+</body>
+</html>

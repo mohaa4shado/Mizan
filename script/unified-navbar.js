@@ -112,7 +112,7 @@
             '<span class="material-symbols-outlined">home</span>' +
             '<span class="unified-navbar-btn-label">الرئيسية</span>' +
           '</a>' +
-          '<a href="' + basePath + 'pages/account.html" class="unified-navbar-icon-btn" title="الحساب" aria-label="الحساب">' +
+          '<a href="' + basePath + 'pages/ac.html" class="unified-navbar-icon-btn" title="الحساب" aria-label="الحساب">' +
             '<span class="material-symbols-outlined">account_circle</span>' +
             '<span class="unified-navbar-btn-label" id="mizanNavbarUserName">' + escapeHtml(displayName) + '</span>' +
           '</a>' +

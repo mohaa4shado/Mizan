@@ -1,8 +1,9 @@
 ﻿(function () {
   "use strict";
 
-  var STORAGE_KEY = "mizan_finance_transactions";
-  var LEGACY_KEY = "ninja-financial-data";
+  var STORE = window.MizanFinanceStore || null;
+  var STORAGE_KEY = (STORE && STORE.STORAGE_KEY) || "mizan_finance_transactions";
+  var LEGACY_KEY = (STORE && STORE.LEGACY_KEY) || "ninja-financial-data";
 
   var state = {
     transactions: [],
@@ -154,6 +155,9 @@
   }
   /* ---------- Storage / Migration ---------- */
   function normalizeTransaction(raw, index) {
+    if (STORE && typeof STORE.normalizeTransaction === "function") {
+      return STORE.normalizeTransaction(raw, index);
+    }
     var t = raw && typeof raw === "object" ? raw : {};
     var type = t.type === "expense" ? "expense" : "income";
     var amount = Number(t.amount);
@@ -188,10 +192,35 @@
     };
   }
 
+  function isValidStoredTransaction(tx) {
+    if (STORE && typeof STORE.isValidTransaction === "function") {
+      return STORE.isValidTransaction(tx);
+    }
+    if (!tx || typeof tx !== "object") return false;
+    if (tx.deleted) return false;
+    if (tx.type !== "income" && tx.type !== "expense") return false;
+    var amount = Number(tx.amount);
+    if (!isFinite(amount) || amount < 0) return false;
+    return !!parseDate(tx.date);
+  }
+
+  function dedupeTransactions(list) {
+    var byId = {};
+    var order = [];
+    (Array.isArray(list) ? list : []).forEach(function (item, index) {
+      var tx = normalizeTransaction(item, index);
+      if (!isValidStoredTransaction(tx)) return;
+      var key = String(tx.id);
+      if (!byId[key]) order.push(key);
+      byId[key] = tx; // last occurrence wins
+    });
+    return order.map(function (k) { return byId[k]; });
+  }
+
   function loadTransactions() {
     var stored = safeParse(localStorage.getItem(STORAGE_KEY), null);
     if (Array.isArray(stored)) {
-      return stored.map(normalizeTransaction);
+      return dedupeTransactions(stored);
     }
 
     // Migrate legacy data
@@ -209,8 +238,9 @@
       return base;
     });
 
-    saveTransactions(migrated);
-    return migrated;
+    var clean = dedupeTransactions(migrated);
+    saveTransactions(clean);
+    return clean;
   }
 
   function hashStr(str) {
@@ -356,19 +386,23 @@
   }
   /* ---------- Summary ---------- */
   function computeSummary(list) {
+    if (STORE && typeof STORE.computeSummary === "function") {
+      return STORE.computeSummary(list);
+    }
     var income = 0;
     var expense = 0;
-    list.forEach(function (tx) {
+    (Array.isArray(list) ? list : []).forEach(function (tx) {
+      if (!isValidStoredTransaction(tx)) return;
       var amt = Number(tx.amount) || 0;
       if (tx.type === "income") income += amt;
-      else expense += amt;
+      else if (tx.type === "expense") expense += amt;
     });
     return {
       income: income,
       expense: expense,
       profit: income - expense,
       balance: income - expense,
-      count: list.length
+      count: (Array.isArray(list) ? list : []).filter(isValidStoredTransaction).length
     };
   }
 

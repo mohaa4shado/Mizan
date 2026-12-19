@@ -83,16 +83,19 @@
   // The notification button may be injected later (unified navbar),
   // so never let a missing button prevent the close wiring below.
   function bindNotificationButton() {
+    const notificationButton = document.getElementById("mizanNotificationsBtn");
     const notificationBtn = document
       .querySelector('span[data-icon="notifications"]')
       ?.closest("button");
 
-    if (!notificationBtn || notificationBtn.dataset.mizanBound === "1") {
+    const button = notificationButton || notificationBtn;
+    if (!button || button.dataset.mizanBound === "1") {
       return;
     }
 
-    notificationBtn.dataset.mizanBound = "1";
-    notificationBtn.addEventListener("click", function () {
+    button.dataset.mizanBound = "1";
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
       window.openNotifications?.();
     });
   }

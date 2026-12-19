@@ -69,9 +69,22 @@ button { cursor: pointer; }
 .live-indicator { gap:7px; padding:7px 10px; border-radius:999px; background:#eff9f3; color:#36855a; font-size:11px; font-weight:800; white-space:nowrap; }
 .live-indicator span { width:7px; height:7px; border-radius:50%; background:#43b875; }
 
-.toolbar { display:grid; grid-template-columns:minmax(240px,1fr) minmax(150px,220px); gap:11px; padding:0 25px 20px; }
-.search-box, .select-control { min-width:0; height:46px; gap:9px; padding:0 13px; border:1px solid #e6edf3; border-radius:13px; background:#f8fafc; color:#8da0af; }
+.toolbar { display:flex; align-items:center; gap:12px; padding:14px 18px; margin:0 25px 20px; border:1px solid #e6edf3; border-radius:18px; background:linear-gradient(180deg,#fbfdff 0%,#f6f9fc 100%); box-shadow:0 6px 18px rgba(27,67,99,.04); }
+.search-box, .select-control { min-width:0; height:48px; gap:10px; padding:0 14px; border:1px solid #dfe8ef; border-radius:14px; background:#fff; color:#7f94a5; transition:border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
+.search-box { flex:1 1 280px; min-width:200px; }
+.search-box:hover,.select-control:hover { border-color:#c9dbe8; }
+.search-box:focus-within,.select-control:focus-within { border-color:#8fc7e3; background:#fff; box-shadow:0 0 0 4px rgba(8,118,167,.08); }
+.search-box > .material-symbols-outlined, .select-control > .material-symbols-outlined { flex:0 0 auto; font-size:20px; color:#6f8ca1; }
 .search-box input, .select-control select { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#25465f; font-size:13px; font-weight:700; }
+.search-box input::placeholder { color:#9aaab7; font-weight:600; }
+.search-kbd { display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; padding:0 6px; border:1px solid #e3ebf1; border-bottom-width:2px; border-radius:8px; background:#f7fafc; color:#8aa0b1; font-size:12px; font-weight:700; flex:0 0 auto; }
+.toolbar-actions { display:flex; align-items:center; gap:10px; flex:1 1 auto; justify-content:flex-end; flex-wrap:wrap; }
+.control-label { color:#688095; font-size:12px; font-weight:800; white-space:nowrap; }
+.select-control { min-width:160px; padding-inline:12px 10px; flex:0 1 190px; }
+.select-control select { cursor:pointer; appearance:none; min-width:74px; padding-inline-start:4px; padding-inline-end:22px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237f94a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:left 2px center; }
+.print-button { min-height:48px; padding:0 18px; border:1px solid #cfe3ef; border-radius:14px; background:linear-gradient(180deg,#ffffff 0%,#f3f9fd 100%); color:#0f6a96; box-shadow:0 4px 10px rgba(15,106,150,.06); white-space:nowrap; display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:800; }
+.print-button:hover { background:linear-gradient(180deg,#f8fcff 0%,#ebf6fc 100%); border-color:#b9d7ea; box-shadow:0 8px 18px rgba(15,106,150,.1); transform:translateY(-1px); }
+.print-button .material-symbols-outlined { color:#0b79a8; font-size:20px; }
 
 .table-wrap { width:100%; overflow-x:auto; }
 table { width:100%; border-collapse:collapse; text-align:right; }
@@ -135,12 +148,19 @@ tbody tr:hover { background:#fbfdff; }
 @media (max-width: 900px) {
   .page-heading { align-items:flex-start; flex-direction:column; }
   .stats-grid { grid-template-columns: 1fr; }
-  .toolbar { grid-template-columns: 1fr; }
+  .toolbar { flex-wrap:wrap; align-items:stretch; }
+  .search-box { flex-basis:100%; width:100%; }
+  .toolbar-actions { width:100%; justify-content:flex-start; }
+  .toolbar-actions .select-control { flex:1 1 180px; }
   .directory-footer { flex-direction:column; align-items:flex-start; }
 }
 @media (max-width: 600px) {
   .page-shell { width: calc(100% - 28px); padding-top: 26px; }
   .page-heading h1 { font-size: 28px; }
-  .directory-heading, .toolbar, .directory-footer { padding-left: 16px; padding-right: 16px; }
+  .directory-heading, .directory-footer { padding-left: 16px; padding-right: 16px; }
+  .toolbar { margin-left:16px; margin-right:16px; padding:12px; gap:10px; }
+  .toolbar-actions { flex-direction:column; align-items:stretch; }
+  .toolbar-actions .select-control { width:100%; min-width:0; flex:none; }
+  .search-kbd { display:none; }
   .modal { padding: 20px 16px; border-radius: 18px; }
 }

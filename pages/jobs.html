@@ -80,19 +80,34 @@
           <span class="live-indicator"><span></span>تحديث مباشر</span>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar" aria-label="أدوات البحث والتصفية">
           <label class="search-box" for="searchInput">
-            <span class="material-symbols-outlined">search</span>
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
             <input id="searchInput" type="search" placeholder="ابحث باسم الوظيفة أو الكود..." autocomplete="off" />
+            <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
           </label>
-          <label class="select-control">
-            <span class="material-symbols-outlined">filter_list</span>
-            <select id="statusFilter" aria-label="تصفية حسب الحالة">
-              <option value="all">كل الحالات</option>
-              <option value="active">مفعلة</option>
-              <option value="inactive">غير مفعلة</option>
-            </select>
-          </label>
+
+          <div class="toolbar-actions">
+            <label class="select-control" for="statusFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
+              <span class="control-label">الحالة</span>
+              <select id="statusFilter" aria-label="تصفية حسب الحالة">
+                <option value="all">كل الحالات</option>
+                <option value="active">مفعلة</option>
+                <option value="inactive">غير مفعلة</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="pageSize">
+              <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+              <span class="control-label">العرض</span>
+              <select id="pageSize" aria-label="عدد الوظائف في الصفحة">
+                <option value="10">10 صفوف</option>
+                <option value="25">25 صف</option>
+                <option value="50">50 صف</option>
+              </select>
+            </label>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -112,15 +127,7 @@
 
         <div class="directory-footer">
           <p id="tableInfo" aria-live="polite">عرض 0 من 0 وظيفة</p>
-          <div class="pagination">
-            <label class="page-size-control">
-              <span>لكل صفحة</span>
-              <select id="pageSize" aria-label="عدد الوظائف في الصفحة">
-                <option value="10">10</option>
-                <option value="25">25</option>
-                <option value="50">50</option>
-              </select>
-            </label>
+          <div class="pagination" aria-label="التنقل بين الصفحات">
             <button id="previousPage" class="page-button" type="button" aria-label="السابق">
               <span class="material-symbols-outlined">chevron_right</span>
             </button>

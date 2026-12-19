@@ -36,25 +36,19 @@
         >
           <span class="material-symbols-outlined">home</span>
         </a>
-        
       </div>
     </header>
- 
 
     <main class="page-shell">
       <section class="page-heading">
-        <div>
+        <div class="page-heading-copy">
           <span class="eyebrow">لوحة التحكم / القضايا</span>
           <h1>إدارة القضايا</h1>
           <p>تابع ملفات القضايا وبيانات العملاء من مكان واحد.</p>
         </div>
         <div class="heading-actions">
-          <button id="printButton" class="secondary-button" type="button">
-            <span class="material-symbols-outlined">print</span>
-            طباعة
-          </button>
           <button id="openModal" class="primary-button" type="button">
-            <span class="material-symbols-outlined">add</span>
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
             إضافة قضية
           </button>
         </div>
@@ -62,34 +56,44 @@
 
       <section class="stats-grid" aria-label="ملخص القضايا">
         <article class="stat-card">
-          <span class="stat-icon blue material-symbols-outlined"
-            >folder_open</span
-          >
-          <div>
+          <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">folder_open</span>
+          <div class="stat-copy">
             <p>إجمالي القضايا</p>
             <strong id="totalCount">0</strong>
           </div>
           <span class="stat-caption">ملف قضية</span>
         </article>
         <article class="stat-card">
-          <span class="stat-icon amber material-symbols-outlined"
-            >pending_actions</span
-          >
-          <div>
+          <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">pending_actions</span>
+          <div class="stat-copy">
             <p>قيد المتابعة</p>
-            <strong id="followingCount">0</strong>
+            <strong id="activeCount">0</strong>
           </div>
-          <span class="stat-caption">تحتاج متابعة</span>
+          <span class="stat-caption">قضايا نشطة</span>
         </article>
         <article class="stat-card">
-          <span class="stat-icon green material-symbols-outlined"
-            >task_alt</span
-          >
-          <div>
+          <span class="stat-icon amber material-symbols-outlined" aria-hidden="true">report_problem</span>
+          <div class="stat-copy">
+            <p>تحتاج متابعة</p>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <span class="stat-caption">تحتاج إجراء</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon green material-symbols-outlined" aria-hidden="true">task_alt</span>
+          <div class="stat-copy">
             <p>القضايا المكتملة</p>
             <strong id="completedCount">0</strong>
           </div>
           <span class="stat-caption">تم الانتهاء منها</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon violet material-symbols-outlined" aria-hidden="true">stacked_bar_chart</span>
+          <div class="stat-copy">
+            <p>إجمالي الجاري</p>
+            <strong id="followingCount">0</strong>
+          </div>
+          <span class="stat-caption">غير مكتملة</span>
         </article>
       </section>
 
@@ -102,39 +106,94 @@
           <span class="live-indicator"><span></span>تحديث مباشر</span>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar" aria-label="أدوات البحث والتصفية">
           <label class="search-box" for="searchInput">
-            <span class="material-symbols-outlined">search</span>
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
             <input
               id="searchInput"
               type="search"
-              placeholder="ابحث باسم العميل أو رقم القضية..."
+              placeholder="ابحث بالاسم أو الهاتف أو رقم القضية أو المحكمة أو المعرف..."
               autocomplete="off"
             />
+            <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
           </label>
-          <label class="select-control">
-            <span class="material-symbols-outlined">filter_list</span>
-            <select id="statusFilter" aria-label="تصفية حسب الحالة">
-              <option value="all">كل الحالات</option>
-              <option value="قيد المتابعة">قيد المتابعة</option>
-              <option value="تحتاج متابعة">تحتاج متابعة</option>
-              <option value="مكتملة">مكتملة</option>
-            </select>
-          </label>
-          <label class="select-control">
-            <span class="material-symbols-outlined">gavel</span>
-            <select id="typeFilter" aria-label="تصفية حسب النوع">
-              <option value="all">كل أنواع القضايا</option>
-              <option>مدني</option>
-              <option>تجاري</option>
-              <option>جنائي</option>
-              <option>شرعي</option>
-              <option>عمالي</option>
-              <option>إداري</option>
-              <option>أسرة</option>
-              <option>تعويضات</option>
-            </select>
-          </label>
+
+          <div class="toolbar-actions">
+            <label class="select-control" for="statusFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
+              <span class="control-label">الحالة</span>
+              <select id="statusFilter" aria-label="تصفية حسب الحالة">
+                <option value="all">كل الحالات</option>
+                <option value="قيد المتابعة">قيد المتابعة</option>
+                <option value="تحتاج متابعة">تحتاج متابعة</option>
+                <option value="مكتملة">مكتملة</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="typeFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+              <span class="control-label">النوع</span>
+              <select id="typeFilter" aria-label="تصفية حسب النوع">
+                <option value="all">كل الأنواع</option>
+                <option>مدني</option>
+                <option>تجاري</option>
+                <option>جنائي</option>
+                <option>شرعي</option>
+                <option>عمالي</option>
+                <option>إداري</option>
+                <option>أسرة</option>
+                <option>تعويضات</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="courtFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+              <span class="control-label">المحكمة</span>
+              <select id="courtFilter" aria-label="تصفية حسب المحكمة">
+                <option value="all">كل المحاكم</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="clientFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <span class="control-label">العميل</span>
+              <select id="clientFilter" aria-label="تصفية حسب العميل المرتبط">
+                <option value="all">كل العملاء</option>
+              </select>
+            </label>
+
+            <label class="select-control date-control" for="dateFrom">
+              <span class="material-symbols-outlined" aria-hidden="true">event</span>
+              <span class="control-label">من</span>
+              <input id="dateFrom" type="date" aria-label="تاريخ التسجيل من" />
+            </label>
+
+            <label class="select-control date-control" for="dateTo">
+              <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+              <span class="control-label">إلى</span>
+              <input id="dateTo" type="date" aria-label="تاريخ التسجيل إلى" />
+            </label>
+
+            <label class="select-control" for="pageSize">
+              <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+              <span class="control-label">العرض</span>
+              <select id="pageSize" aria-label="عدد القضايا في الصفحة">
+                <option value="6">6 صفوف</option>
+                <option value="12">12 صف</option>
+                <option value="24">24 صف</option>
+              </select>
+            </label>
+
+            <button id="clearFiltersBtn" class="secondary-button clear-button" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+              <span>مسح الفلاتر</span>
+            </button>
+
+            <button id="printButton" class="secondary-button print-button" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span class="print-button-text">طباعة التقرير</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -162,15 +221,7 @@
 
         <div class="directory-footer">
           <p id="tableInfo" aria-live="polite">عرض 0 من 0 قضية</p>
-          <div class="pagination">
-            <label class="page-size-control"
-              ><span>لكل صفحة</span>
-              <select id="pageSize" aria-label="عدد القضايا في الصفحة">
-                <option value="6">6</option>
-                <option value="12">12</option>
-                <option value="24">24</option>
-              </select>
-            </label>
+          <div class="pagination" aria-label="التنقل بين الصفحات">
             <button
               id="previousPage"
               class="page-button"
@@ -198,11 +249,7 @@
       </a>
     </main>
 
-    <div
-      id="caseOverlay"
-      class="case-overlay mizan-overlay"
-      aria-hidden="true"
-    ></div>
+    <div id="caseOverlay" class="case-overlay mizan-overlay" aria-hidden="true"></div>
     <section
       id="caseModal"
       class="case-modal mizan-modal"
@@ -228,21 +275,21 @@
       </div>
 
       <form id="caseForm">
+        <div id="caseFormError" class="form-error" role="alert" hidden></div>
         <div class="form-grid">
           <label class="form-field full-field"
             ><span>العميل المسجل</span
             ><select name="clientId" id="clientId">
               <option value="">اختر عميلاً مسجلاً (اختياري)</option>
-            </select></label
+            </select>
+            <small class="field-hint">سيتم تعبئة اسم العميل وهاتفه تلقائياً من بيانات العميل المحدد.</small></label
           >
 
-           <a
+          <a
             href="clients.html"
-            class="secondary-button inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-sky-500 text-white shadow-sm hover:bg-sky-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+            class="secondary-button add-client-link"
           >
-            <span class="material-symbols-outlined text-[19px]"
-              >person_add</span
-            >
+            <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
             إضافة عميل جديد
           </a>
 
@@ -269,15 +316,14 @@
             </select></label
           >
           <label class="form-field"
-            ><span>هاتف العميل <b>*</b></span>
-
-            <input
+            ><span>هاتف العميل <b>*</b></span
+            ><input
               type="tel"
               name="clientPhone"
               id="clientPhone"
+              required
               placeholder="أدخل رقم الهاتف"
-            />
-          </label>
+          /></label>
           <label class="form-field"
             ><span>تاريخ التسجيل <b>*</b></span
             ><input name="registrationDate" type="date" required
@@ -303,6 +349,8 @@
               required
               maxlength="4"
               inputmode="numeric"
+              pattern="[0-9]{4}"
+              title="أدخل سنة مكونة من 4 أرقام"
               placeholder="2026"
           /></label>
           <label class="form-field"
@@ -358,7 +406,6 @@
           /></label>
           <label class="form-field">
             <span>هاتف الخصم</span>
-
             <input
               type="tel"
               name="opponentPhone"
@@ -386,7 +433,42 @@
         </div>
       </form>
     </section>
+
+    <div id="caseDetailsOverlay" class="case-overlay mizan-overlay" aria-hidden="true"></div>
+    <section
+      id="caseDetailsModal"
+      class="case-modal mizan-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="caseDetailsTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">تفاصيل القضية</span>
+          <h2 id="caseDetailsTitle">بيانات القضية</h2>
+          <p>عرض كامل لبيانات القضية المرتبطة.</p>
+        </div>
+        <button id="closeCaseDetails" class="icon-button close-button" type="button" aria-label="إغلاق">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="caseDetailsBody" class="case-details-body"></div>
+      <div class="modal-actions details-actions">
+        <button id="editFromDetails" class="primary-button" type="button">
+          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+          تعديل القضية
+        </button>
+        <a id="openClientFromCase" class="secondary-button" href="clients.html">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          فتح ملف العميل
+        </a>
+        <button id="closeCaseDetailsBtn" class="secondary-button" type="button">إغلاق</button>
+      </div>
+    </section>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="../script/mizan-data.js"></script>
     <script src="../script/court.js"></script>
   </body>
 </html>

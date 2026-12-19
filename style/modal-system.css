@@ -898,6 +898,86 @@
 }
 
 /* =========================================================
+   11b. Viewport-centred dialogs (Clients & Cases)
+   ---------------------------------------------------------
+   These four dialogs are mounted as siblings of their overlay.
+   They are centred against the viewport itself with
+   `inset: 0` + `margin: auto`, so no parent transform, padding
+   or overflow can push them off-centre. `scale` is used for the
+   opening animation so it never fights the positioning rules.
+   ========================================================= */
+
+.mizan-overlay:not(#overlay) {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  z-index: 1150 !important;
+}
+
+#clientModal.mizan-modal,
+#clientDetailsModal.mizan-modal,
+#caseModal.mizan-modal,
+#caseDetailsModal.mizan-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 1151 !important;
+
+  width: min(760px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  height: fit-content !important;
+  max-height: calc(100dvh - 32px) !important;
+  margin: auto !important;
+  padding: 0 !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  transform: none !important;
+  animation: none !important;
+  scale: 0.98;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--mizan-modal-transition),
+    scale var(--mizan-modal-transition),
+    visibility 0s linear var(--mizan-modal-transition);
+}
+
+#clientModal.mizan-modal.is-visible,
+#clientDetailsModal.mizan-modal.is-visible,
+#caseModal.mizan-modal.is-visible,
+#caseDetailsModal.mizan-modal.is-visible {
+  scale: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--mizan-modal-transition),
+    scale var(--mizan-modal-transition),
+    visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clientModal.mizan-modal,
+  #clientDetailsModal.mizan-modal,
+  #caseModal.mizan-modal,
+  #caseDetailsModal.mizan-modal {
+    scale: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
    12. Print – dialogs are never printed
    ========================================================= */
 

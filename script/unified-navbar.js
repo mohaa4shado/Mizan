@@ -112,6 +112,10 @@
             '<span class="material-symbols-outlined">home</span>' +
             '<span class="unified-navbar-btn-label">الرئيسية</span>' +
           '</a>' +
+          '<button type="button" class="unified-navbar-icon-btn" id="mizanNotificationsBtn" title="الإشعارات" aria-label="الإشعارات">' +
+            '<span class="material-symbols-outlined" data-icon="notifications">notifications</span>' +
+            '<span class="unified-navbar-btn-label">الإشعارات</span>' +
+          '</button>' +
           '<a href="' + basePath + 'pages/ac.html" class="unified-navbar-icon-btn" title="الحساب" aria-label="الحساب">' +
             '<span class="material-symbols-outlined">account_circle</span>' +
             '<span class="unified-navbar-btn-label" id="mizanNavbarUserName">' + escapeHtml(displayName) + '</span>' +

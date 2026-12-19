@@ -49,16 +49,6 @@
       </div>
 
       <div class="heading-actions">
-
-        <button
-          id="printSessionsBtn"
-          class="print-btn"
-          type="button"
-        >
-          <span class="material-symbols-outlined">picture_as_pdf</span>
-          طباعة PDF
-        </button>
-
         <button
           id="addSessionBtn"
           class="primary-btn"
@@ -67,7 +57,6 @@
           <span class="material-symbols-outlined">add</span>
           إضافة جلسة
         </button>
-
       </div>
 
     </section>
@@ -118,40 +107,38 @@
 
 
     <!-- Search Toolbar -->
-    <section class="toolbar">
-
-      <label class="search-box">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+    <section class="toolbar" aria-label="أدوات البحث والتصفية">
+      <label class="search-box" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="search-svg">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m16 16 4 4"></path>
         </svg>
-
         <input
           id="searchInput"
           type="search"
           placeholder="ابحث برقم القضية أو اسم العميل أو المحكمة..."
           aria-label="البحث عن جلسة"
         />
-
+        <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
       </label>
 
+      <div class="toolbar-actions">
+        <label class="select-control page-size" for="pageSize">
+          <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+          <span class="control-label">العرض</span>
+          <select id="pageSize">
+            <option value="5">5 صفوف</option>
+            <option value="10" selected>10 صفوف</option>
+            <option value="25">25 صف</option>
+            <option value="all">عرض الكل</option>
+          </select>
+        </label>
 
-      <label class="page-size">
-
-        <span>عدد العناصر</span>
-
-        <select id="pageSize">
-
-          <option value="5">5</option>
-          <option value="10" selected>10</option>
-          <option value="25">25</option>
-          <option value="all">الكل</option>
-
-        </select>
-
-      </label>
-
+        <button id="printSessionsBtn" class="print-btn print-button" type="button">
+          <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+          <span class="print-button-text">طباعة التقرير</span>
+        </button>
+      </div>
     </section>
 
 

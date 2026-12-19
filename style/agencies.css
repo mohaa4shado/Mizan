@@ -339,3 +339,18 @@
         text-align: center;
       }
     }
+/* Unified toolbar (modernized) */
+.toolbar { display:flex; align-items:center; gap:12px; padding:14px 18px; margin:0 0 16px; border:1px solid #e6edf3; border-radius:18px; background:linear-gradient(180deg,#fbfdff 0%,#f6f9fc 100%); box-shadow:0 6px 18px rgba(27,67,99,.04); }
+.toolbar .search-box { display:flex; align-items:center; gap:10px; flex:1 1 320px; min-width:220px; height:48px; padding:0 14px; background:#fff; border:1px solid #dfe8ef; border-radius:14px; color:#7f94a5; }
+.toolbar .search-box:hover { border-color:#c9dbe8; }
+.toolbar .search-box:focus-within { border-color:#8fc7e3; box-shadow:0 0 0 4px rgba(8,118,167,.08); }
+.toolbar .search-box .material-symbols-outlined { font-size:20px; color:#6f8ca1; flex:0 0 auto; }
+.toolbar .search-box input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#25465f; font-size:13px; font-weight:700; }
+.toolbar .search-box input::placeholder { color:#9aaab7; font-weight:600; }
+.toolbar .search-kbd { display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; padding:0 6px; border:1px solid #e3ebf1; border-bottom-width:2px; border-radius:8px; background:#f7fafc; color:#8aa0b1; font-size:12px; font-weight:700; flex:0 0 auto; }
+.toolbar .toolbar-actions { display:flex; align-items:center; gap:10px; flex:0 0 auto; margin-right:auto; flex-wrap:wrap; }
+.toolbar .print-button { min-height:48px; padding:0 18px; border:1px solid #cfe3ef; border-radius:14px; background:linear-gradient(180deg,#ffffff 0%,#f3f9fd 100%); color:#0f6a96; box-shadow:0 4px 10px rgba(15,106,150,.06); white-space:nowrap; display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:800; cursor:pointer; }
+.toolbar .print-button:hover { background:linear-gradient(180deg,#f8fcff 0%,#ebf6fc 100%); border-color:#b9d7ea; box-shadow:0 8px 18px rgba(15,106,150,.1); transform:translateY(-1px); }
+.toolbar .print-button .material-symbols-outlined { color:#0b79a8; font-size:20px; }
+@media (max-width: 700px) { .toolbar { flex-direction:column; align-items:stretch; padding:12px; } .toolbar .search-box{ width:100%; min-width:0; } .toolbar .toolbar-actions{ width:100%; margin-right:0; } .toolbar .print-button{ width:100%; justify-content:center; } .toolbar .search-kbd{ display:none; } }
+@media print { .toolbar { display:none !important; } }

@@ -88,29 +88,35 @@
           <span class="live-indicator"><span></span>تحديث مباشر</span>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar" aria-label="أدوات البحث والتصفية">
           <label class="search-box" for="searchInput">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
             <input
               id="searchInput"
               type="search"
               placeholder="ابحث بالاسم أو الكود أو الهاتف"
               autocomplete="off"
             />
+            <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
           </label>
-          <label class="select-control" for="pageSize">
-            <span class="material-symbols-outlined" aria-hidden="true">list</span>
-            <select id="pageSize" aria-label="عدد الموردين المعروضين">
-              <option value="5">عرض 5</option>
-              <option value="10" selected>عرض 10</option>
-              <option value="25">عرض 25</option>
-              <option value="all">عرض الكل</option>
-            </select>
-          </label>
-          <button id="printReportBtn" class="secondary-button print-button" type="button">
-            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
-            طباعة التقرير PDF
-          </button>
+
+          <div class="toolbar-actions">
+            <label class="select-control" for="pageSize">
+              <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+              <span class="control-label">العرض</span>
+              <select id="pageSize" aria-label="عدد الموردين المعروضين">
+                <option value="5">5 صفوف</option>
+                <option value="10" selected>10 صفوف</option>
+                <option value="25">25 صف</option>
+                <option value="all">عرض الكل</option>
+              </select>
+            </label>
+
+            <button id="printReportBtn" class="secondary-button print-button" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span class="print-button-text">طباعة التقرير</span>
+            </button>
+          </div>
         </div>
 
         <div id="printReportHeader" class="print-report-header">

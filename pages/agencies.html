@@ -114,17 +114,6 @@
           >
 
             <button
-              id="printPDF"
-              type="button"
-              class="btn-secondary inline-flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined text-xl">
-                print
-              </span>
-              طباعة PDF
-            </button>
-
-            <button
               id="openModal"
               type="button"
               class="btn-primary inline-flex items-center justify-center gap-2"
@@ -170,23 +159,25 @@
               </div>
             </div>
 
-            <!-- Search -->
-            <div class="relative w-full sm:max-w-xs no-print">
-
-              <span
-                class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-              >
-                search
-              </span>
-
-              <input
-                id="searchInput"
-                class="field pr-10"
-                type="search"
-                placeholder="ابحث باسم العميل أو رقم التوكيل..."
-                aria-label="بحث في التوكيلات"
-              />
-
+            <!-- Search / Toolbar -->
+            <div class="toolbar agencies-toolbar no-print" aria-label="أدوات البحث والتصفية">
+              <label class="search-box" for="searchInput">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="ابحث باسم العميل أو رقم التوكيل..."
+                  aria-label="بحث في التوكيلات"
+                  autocomplete="off"
+                />
+                <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
+              </label>
+              <div class="toolbar-actions">
+                <button id="printPDF" type="button" class="secondary-button print-button">
+                  <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                  <span class="print-button-text">طباعة التقرير</span>
+                </button>
+              </div>
             </div>
 
           </div>

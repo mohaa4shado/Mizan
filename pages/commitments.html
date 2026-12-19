@@ -32,10 +32,6 @@
           </p>
         </div>
         <div class="actions">
-          <button id="printBtn" class="print-btn">
-            <span class="material-symbols-outlined">picture_as_pdf</span>طباعة
-            PDF
-          </button>
           <button id="addBtn" class="add-btn">
             <span class="material-symbols-outlined">add</span>إضافة التزام
           </button>
@@ -58,23 +54,34 @@
           <strong id="customerCount">0</strong>
         </article>
       </section>
-      <section class="toolbar">
-        <label class="search"
-          ><span class="material-symbols-outlined">search</span
-          ><input
+      <section class="toolbar" aria-label="أدوات البحث والتصفية">
+        <label class="search" for="searchInput">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <input
             id="searchInput"
             type="search"
             placeholder="ابحث باسم العميل أو رقم القضية أو البيان..."
-        /></label>
-        <label class="page-size"
-          >عدد العناصر
-          <select id="pageSize">
-            <option>5</option>
-            <option selected>10</option>
-            <option>25</option>
-            <option value="all">الكل</option>
-          </select></label
-        >
+          />
+          <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
+        </label>
+
+        <div class="toolbar-actions">
+          <label class="select-control page-size" for="pageSize">
+            <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+            <span class="control-label">العرض</span>
+            <select id="pageSize">
+              <option value="5">5 صفوف</option>
+              <option value="10" selected>10 صفوف</option>
+              <option value="25">25 صف</option>
+              <option value="all">عرض الكل</option>
+            </select>
+          </label>
+
+          <button id="printBtn" class="print-btn print-button" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="print-button-text">طباعة التقرير</span>
+          </button>
+        </div>
       </section>
       <section class="panel">
         <header class="panel-head">

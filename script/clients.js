@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ========================= */
 
   const STORAGE_KEY = "members";
-  const DEFAULT_PAGE_SIZE = 6;
+  const DEFAULT_PAGE_SIZE = 10;
   const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
 
   let members = [];
@@ -20,6 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let pageSize = DEFAULT_PAGE_SIZE;
   let editingMemberId = null;
   let selectedImage = "";
+  let linkedClientsSearch = "";
+  let recentClientsSearch = "";
+  let detailReturnFocus = null;
 
   /* =========================
      2. DOM ELEMENTS
@@ -30,7 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     totalUsers: document.getElementById("totalUsers"),
     activeUsers: document.getElementById("activeUsers"),
-    inactiveUsers: document.getElementById("inactiveUsers"),
+    clientsWithCases: document.getElementById("clientsWithCases"),
+    newClients: document.getElementById("newClients"),
 
     membersTable: document.getElementById("membersTable"),
     membersCards: document.getElementById("membersCards"),
@@ -39,6 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
     statusFilter: document.getElementById("statusFilter"),
     sortFilter: document.getElementById("sortFilter"),
     pageSize: document.getElementById("pageSize"),
+    printReportBtn: document.getElementById("printReportBtn"),
+    printGeneratedAt: document.getElementById("printGeneratedAt"),
+    printResultCount: document.getElementById("printResultCount"),
+    printTotalCount: document.getElementById("printTotalCount"),
+    printFilterSummary: document.getElementById("printFilterSummary"),
 
     resultsSummary: document.getElementById("resultsSummary"),
     previousPage: document.getElementById("previousPage"),
@@ -46,6 +55,20 @@ document.addEventListener("DOMContentLoaded", () => {
     pageIndicator: document.getElementById("pageIndicator"),
 
     overlay: document.getElementById("clientOverlay"),
+    detailsModal: document.getElementById("clientDetailsModal"),
+    detailsOverlay: document.getElementById("clientDetailsOverlay"),
+    detailsBody: document.getElementById("clientDetailsBody"),
+    closeDetails: document.getElementById("closeClientDetails"),
+    closeDetailsBtn: document.getElementById("closeClientDetailsBtn"),
+    detailsCasesLink: document.getElementById("clientDetailsCasesLink"),
+    linkedClientsList: document.getElementById("linkedClientsList"),
+    recentClientsList: document.getElementById("recentClientsList"),
+    linkedClientsCount: document.getElementById("linkedClientsCount"),
+    recentClientsCount: document.getElementById("recentClientsCount"),
+    linkedClientsSearchInput: document.getElementById("linkedClientsSearchInput"),
+    recentClientsSearchInput: document.getElementById("recentClientsSearchInput"),
+    linkedClientsSearchClear: document.getElementById("linkedClientsSearchClear"),
+    recentClientsSearchClear: document.getElementById("recentClientsSearchClear"),
     modal: document.getElementById("clientModal"),
     closeModal: document.getElementById("closeClientModal"),
     cancelModal: document.getElementById("cancelClientModal"),
@@ -60,6 +83,12 @@ document.addEventListener("DOMContentLoaded", () => {
     nationalId: document.getElementById("nationalId"),
     nationality: document.getElementById("nationality"),
     address: document.getElementById("address"),
+    altPhone: document.getElementById("altPhone"),
+    email: document.getElementById("email"),
+    clientType: document.getElementById("clientType"),
+    notes: document.getElementById("notes"),
+    registrationDate: document.getElementById("registrationDate"),
+    clientTypeFilter: document.getElementById("clientTypeFilter"),
 
     imageInput: document.getElementById("image"),
     imagePreview: document.getElementById("imagePreview"),
@@ -251,14 +280,16 @@ document.addEventListener("DOMContentLoaded", () => {
             jobId: member.jobId || "",
             occupation: member.occupation || member.job || "",
             mobile: member.mobile || "",
+            altPhone: member.altPhone || member.secondaryPhone || "",
+            email: member.email || "",
+            clientType: member.clientType || "individual",
+            notes: member.notes || "",
+            registrationDate: member.registrationDate || (member.createdAt ? String(member.createdAt).slice(0,10) : ""),
             nationalId: member.nationalId || "",
             nationality: member.nationality || "",
             address: member.address || "",
             image: member.image || "",
-            active:
-              typeof member.active === "boolean"
-                ? member.active
-                : true,
+            active: typeof member.active === "boolean" ? member.active : true,
             createdAt: member.createdAt || new Date().toISOString(),
             updatedAt: member.updatedAt || member.createdAt || new Date().toISOString(),
           }))
@@ -282,6 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
         JSON.stringify(members)
       );
 
+      try { window.dispatchEvent(new CustomEvent('mizan:data-changed', { detail: { key: STORAGE_KEY } })); } catch {}
       return true;
     } catch (error) {
       console.error("Error saving clients:", error);
@@ -336,6 +368,115 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 100);
   }
 
+  function detailCard(label, value) {
+    return '<div class="client-detail-item"><span>' + label + '</span><strong>' + (value || '-') + '</strong></div>';
+  }
+
+  function openDetailsModal(member){
+    if(!elements.detailsModal || !elements.detailsOverlay) { return; }
+    const cases = getClientCases(member);
+    const typeLabel = member.clientType==='company'?'شركة':(member.clientType==='other'?'أخرى':'فرد');
+    const rows = [
+      detailCard('رقم العميل', escapeHTML(String(member.id||'-'))),
+      detailCard('الاسم الكامل', escapeHTML(member.name||'-')),
+      detailCard('نوع العميل', escapeHTML(typeLabel)),
+      detailCard('رقم الهاتف', escapeHTML(member.mobile||'-')),
+      detailCard('رقم الهاتف البديل', escapeHTML(member.altPhone||'-')),
+      detailCard('البريد الإلكتروني', escapeHTML(member.email||'-')),
+      detailCard('الرقم القومي', escapeHTML(member.nationalId||'-')),
+      detailCard('الجنسية', escapeHTML(member.nationality||'-')),
+      detailCard('الوظيفة', escapeHTML(getJobDisplayName(member)||'-')),
+      detailCard('العنوان', escapeHTML(member.address||'-')),
+      detailCard('تاريخ التسجيل', escapeHTML(member.registrationDate || formatDate(member.createdAt) || '-')),
+      detailCard('الحالة', escapeHTML(member.active ? 'نشط' : 'غير نشط')),
+    ];
+
+    const caseList = cases.length
+      ? '<div class="related-cases-grid">' + cases.map((cc) => {
+          const num = escapeHTML((cc.caseNumber || '-') + '-' + String(cc.caseYear || '').slice(-2));
+          const status = String(cc.status || '');
+          const statusClass = status === 'مكتملة' ? 'completed' : (status === 'تحتاج متابعة' ? 'warning' : 'following');
+          const subject = escapeHTML(cc.subject || cc.caseType || 'قضية');
+          const court = escapeHTML(cc.court || '-');
+          const regDate = escapeHTML((cc.registrationDate || '').replaceAll('-', '/') || '-');
+          const caseType = escapeHTML(cc.caseType || '-');
+          return `
+            <button type="button" class="related-case-card" data-open-case-id="${escapeHTML(String(cc.id || ''))}">
+              <div class="related-case-top">
+                <div>
+                  <div class="related-case-number">${subject}</div>
+                  <div style="color:#64748b;font-size:.78rem;margin-top:2px;">رقم القضية: ${num}</div>
+                </div>
+                <span class="case-status-pill ${statusClass}">${escapeHTML(status || 'غير محدد')}</span>
+              </div>
+              <div class="related-case-meta">
+                <div><strong>النوع:</strong> ${caseType}</div>
+                <div><strong>المحكمة:</strong> ${court}</div>
+                <div><strong>تاريخ التسجيل:</strong> ${regDate}</div>
+              </div>
+            </button>`;
+        }).join('') + '</div>'
+      : '<div class="insight-empty" style="margin-top:8px;">لا توجد قضايا مرتبطة بهذا العميل بعد.</div>';
+
+    const notes = String(member.notes || '').trim();
+
+    elements.detailsBody.innerHTML =
+      '<section class="client-detail-section"><h3>بيانات العميل الأساسية</h3><div class="client-details-grid">' +
+      rows.join('') +
+      '</div></section>' +
+      '<section class="client-detail-section"><h3>ملاحظات</h3><div class="client-detail-item is-wide"><strong>' +
+      (notes ? escapeHTML(notes) : 'لا توجد ملاحظات مسجلة.') +
+      '</strong></div></section>' +
+      '<section class="client-detail-section">' +
+        '<div class="related-cases-header">' +
+          '<div><h3 class="related-cases-title">القضايا المرتبطة</h3><div style="color:#64748b;font-size:12px;margin-top:4px;">اضغط على أي قضية لفتح تفاصيلها مباشرة في صفحة إدارة القضايا.</div></div>' +
+          '<span class="insight-pill">' + cases.length + ' قضية</span>' +
+        '</div>' +
+        caseList +
+      '</section>';
+
+    if (elements.detailsCasesLink) {
+      elements.detailsCasesLink.href = 'court.html?clientId=' + encodeURIComponent(String(member.id || '')) + '&clientName=' + encodeURIComponent(String(member.name || ''));
+    }
+
+    // bind case clicks (delegated once per render)
+    elements.detailsBody.querySelectorAll('[data-open-case-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const caseId = btn.getAttribute('data-open-case-id');
+        if (!caseId) return;
+        window.location.href = 'court.html?caseId=' + encodeURIComponent(caseId);
+      });
+    });
+
+    detailReturnFocus = document.activeElement;
+    elements.detailsModal.classList.add('is-visible');
+    elements.detailsOverlay.classList.add('is-visible');
+    elements.detailsModal.setAttribute('aria-hidden','false');
+    elements.detailsOverlay.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+    setTimeout(() => elements.closeDetails?.focus(), 120);
+  }
+
+  function closeDetailsModal(){
+    if(!elements.detailsModal || !elements.detailsOverlay) return;
+    elements.detailsModal.classList.remove('is-visible');
+    elements.detailsOverlay.classList.remove('is-visible');
+    elements.detailsModal.setAttribute('aria-hidden','true');
+    elements.detailsOverlay.setAttribute('aria-hidden','true');
+    if (!document.querySelector('.mizan-modal.is-visible')) {
+      document.body.classList.remove('modal-open');
+    }
+    if (detailReturnFocus?.isConnected) {
+      detailReturnFocus.focus();
+      detailReturnFocus = null;
+    }
+  }
+  function resolveCaseLabel(cc){
+    const num = (cc.caseNumber||'-') + '/' + (cc.caseYear||'-');
+    const subject = cc.subject || cc.caseType || 'قضية';
+    return subject + ' - ' + num;
+  }
+
   function closeClientModal() {
     elements.modal.classList.remove("is-visible");
     elements.overlay.classList.remove("is-visible");
@@ -359,6 +500,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     elements.imagePreview.src = "../pic/images.png";
     populateJobDropdown("");
+    if (elements.clientType) elements.clientType.value = "individual";
+    if (elements.altPhone) elements.altPhone.value = "";
+    if (elements.email) elements.email.value = "";
+    if (elements.notes) elements.notes.value = "";
+    if (elements.registrationDate) elements.registrationDate.value = new Date().toISOString().slice(0,10);
 
     if (elements.activeField) {
       elements.activeField.classList.add("hidden");
@@ -415,6 +561,11 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.nationalId.value = member.nationalId;
     elements.nationality.value = member.nationality;
     elements.address.value = member.address || "";
+    if (elements.altPhone) elements.altPhone.value = member.altPhone || "";
+    if (elements.email) elements.email.value = member.email || "";
+    if (elements.clientType) elements.clientType.value = member.clientType || "individual";
+    if (elements.notes) elements.notes.value = member.notes || "";
+    if (elements.registrationDate) elements.registrationDate.value = member.registrationDate || (member.createdAt ? String(member.createdAt).slice(0,10) : "");
 
     elements.imagePreview.src = safeImageSource(
       member.image
@@ -445,10 +596,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!member) return;
 
-    const confirmed = window.confirm(
-      `هل أنت متأكد من حذف العميل "${member.name}"؟`
-    );
-
+    const linkedCases = getCasesSafe().filter((cc) => String(cc && cc.clientId) === String(member.id) || (!cc.clientId && normalizeText(cc && cc.clientName) === normalizeText(member.name)));
+    if (linkedCases.length > 0) {
+      const ok = window.confirm(`هذا العميل مرتبط بـ ${linkedCases.length} قضية. لا يمكن الحذف الآمن دون كسر الربط. هل تريد جعله "غير نشط" بدلاً من الحذف؟`);
+      if (ok) { member.active = false; member.updatedAt = new Date().toISOString(); if (saveMembers()) { renderAll(); showToast('تم تعطيل العميل مع الحفاظ على القضايا المرتبطة.', 'success'); } }
+      return;
+    }
+    const confirmed = window.confirm(`هل أنت متأكد من حذف العميل "${member.name}"؟`);
     if (!confirmed) return;
 
     const oldMembers = [...members];
@@ -577,6 +731,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const job = jobId ? window.MizanData?.getJobById?.(jobId) : null;
     const occupation = job ? job.name : "";
     const mobile = elements.mobile.value.trim();
+    const altPhone = elements.altPhone ? elements.altPhone.value.trim() : "";
+    const email = elements.email ? elements.email.value.trim() : "";
+    const clientType = elements.clientType ? elements.clientType.value : "individual";
+    const notes = elements.notes ? elements.notes.value.trim() : "";
+    const registrationDate = elements.registrationDate ? elements.registrationDate.value : "";
     const nationalId = elements.nationalId.value.trim();
     const nationality = elements.nationality.value.trim();
     const address = elements.address.value.trim();
@@ -605,11 +764,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // التحقق من تكرار الهاتف أو الرقم القومي
-    const duplicate = checkDuplicates(
-      mobile,
-      nationalId
-    );
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("البريد الإلكتروني غير صالح.", "error"); return; }
+    if (altPhone && altPhone === mobile) { showToast("رقم الهاتف البديل يجب أن يكون مختلفاً عن رقم الهاتف الأساسي.", "error"); return; }
+    const duplicate = members.find((m) => { if (editingMemberId && String(m.id) === String(editingMemberId)) return false; return normalizeText(m.mobile) === normalizeText(mobile) || (nationalId && normalizeText(m.nationalId) === normalizeText(nationalId)); });
 
     if (duplicate) {
       if (
@@ -656,6 +813,11 @@ document.addEventListener("DOMContentLoaded", () => {
         jobId,
         occupation,
         mobile,
+        altPhone,
+        email,
+        clientType,
+        notes,
+        registrationDate: registrationDate || (existingMember && existingMember.registrationDate) || new Date().toISOString().slice(0,10),
         nationalId,
         nationality,
         address,
@@ -732,6 +894,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const statusValue = elements.statusFilter.value;
+    const clientTypeValue = elements.clientTypeFilter ? elements.clientTypeFilter.value : "all";
 
     if (searchValue) {
       result = result.filter((member) => {
@@ -739,6 +902,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return (
           normalizeText(member.name).includes(searchValue) ||
           normalizeText(member.mobile).includes(searchValue) ||
+          normalizeText(member.altPhone).includes(searchValue) ||
+          normalizeText(member.email).includes(searchValue) ||
+          normalizeText(String(member.id)).includes(searchValue) ||
           normalizeText(member.nationalId).includes(searchValue) ||
           normalizeText(occupationName).includes(searchValue) ||
           normalizeText(member.nationality).includes(searchValue)
@@ -758,8 +924,13 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
+    if (clientTypeValue && clientTypeValue !== "all") {
+      result = result.filter((member) => (member.clientType || "individual") === clientTypeValue);
+    }
+
     const sortValue = elements.sortFilter.value;
 
+    if (sortValue === "oldest") { result.sort((a,b)=> new Date(a.createdAt)-new Date(b.createdAt)); }
     if (sortValue === "newest") {
       result.sort(
         (a, b) =>
@@ -790,86 +961,55 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!data.length) {
       elements.membersTable.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align:center;padding:35px;">
+          <td colspan="9" style="text-align:center;padding:35px;">
             <div style="color:#94a3b8;font-weight:700;">
               لا توجد بيانات عملاء لعرضها.
             </div>
           </td>
         </tr>
       `;
-
       return;
     }
+
+    const cases = getCasesSafe();
+    const caseCount = (member) => cases.filter((cc) => String(cc && cc.clientId) === String(member.id) || (!cc.clientId && normalizeText(cc && cc.clientName) === normalizeText(member.name))).length;
+    const typeLabel = (t) => t === 'company' ? 'شركة' : (t === 'other' ? 'أخرى' : 'فرد');
 
     elements.membersTable.innerHTML = data
       .map(
         (member) => `
-          <tr>
+          <tr class="client-row-clickable" data-member-id="${escapeHTML(String(member.id))}">
+            <td class="number-cell">${escapeHTML(String(member.id || '').slice(-8))}</td>
             <td>
               <div class="client-cell">
-                <img
-                  class="client-avatar"
-                  src="${safeImageSource(member.image)}"
-                  alt="${escapeHTML(member.name)}"
-                  onerror="this.src='../pic/images.png'"
-                />
-
+                <img class="client-avatar" src="${safeImageSource(member.image)}" alt="${escapeHTML(member.name)}" onerror="this.src='../pic/images.png'" />
                 <div class="client-name">
                   <strong>${escapeHTML(member.name)}</strong>
-                  <span>
-                    ${formatDate(member.createdAt)}
-                  </span>
+                  <span>${escapeHTML(member.email || member.nationality || '')}</span>
                 </div>
               </div>
             </td>
-
+            <td>${escapeHTML(member.mobile)}</td>
+            <td>${typeLabel(member.clientType)}</td>
             <td>${escapeHTML(getJobDisplayName(member))}</td>
-
-            <td class="number-cell">
-              ${escapeHTML(member.mobile)}
-            </td>
-
-            <td class="number-cell">
-              ${escapeHTML(member.nationalId)}
-            </td>
-
-            <td>${escapeHTML(member.nationality)}</td>
-
+            <td>${caseCount(member)}</td>
+            <td>${escapeHTML(member.registrationDate || formatDate(member.createdAt))}</td>
             <td>
-              <span class="status-badge ${
-                member.active ? "active" : "inactive"
-              }">
-                <span></span>
+              <span class="status-badge ${member.active ? "status-active" : "status-inactive"}">
+                <span class="status-dot"></span>
                 ${member.active ? "نشط" : "غير نشط"}
               </span>
             </td>
-
             <td>
-              <div class="row-actions">
-                <button
-                  type="button"
-                  class="icon-button"
-                  data-action="edit"
-                  data-id="${escapeHTML(member.id)}"
-                  title="تعديل العميل"
-                  aria-label="تعديل العميل"
-                >
-                  <span class="material-symbols-outlined">
-                    edit
-                  </span>
+              <div class="client-actions">
+                <button class="table-action" type="button" data-action="details" data-id="${member.id}" title="عرض التفاصيل">
+                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
                 </button>
-
-                <button
-                  type="button"
-                  class="icon-button"
-                  data-action="delete"
-                  data-id="${escapeHTML(member.id)}"
-                  title="حذف العميل"
-                  aria-label="حذف العميل"
-                >
-                  <span class="material-symbols-outlined">
-                    delete
-                  </span>
+                <button class="table-action" type="button" data-action="edit" data-id="${member.id}" title="تعديل">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+                <button class="table-action danger" type="button" data-action="delete" data-id="${member.id}" title="حذف">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
                 </button>
               </div>
             </td>
@@ -880,29 +1020,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================
-     15. RENDER MOBILE CARDS
+     15. RENDER CARDS
   ========================= */
 
   function renderCards(data) {
     if (!elements.membersCards) return;
-
     if (!data.length) {
       elements.membersCards.innerHTML = "";
       return;
     }
+    const cases = getCasesSafe();
+    const caseCount = (member) => cases.filter((cc) => String(cc && cc.clientId) === String(member.id) || (!cc.clientId && normalizeText(cc && cc.clientName) === normalizeText(member.name))).length;
+    const typeLabel = (t) => t === 'company' ? 'شركة' : (t === 'other' ? 'أخرى' : 'فرد');
 
     elements.membersCards.innerHTML = data
       .map(
         (member) => `
-          <article class="client-card">
+          <article class="client-card client-row-clickable" data-member-id="${escapeHTML(String(member.id))}">
             <div class="client-card-heading">
-              <img
-                class="client-avatar"
-                src="${safeImageSource(member.image)}"
-                alt="${escapeHTML(member.name)}"
-                onerror="this.src='../pic/images.png'"
-              />
-
+              <img class="client-avatar" src="${safeImageSource(member.image)}" alt="${escapeHTML(member.name)}" onerror="this.src='../pic/images.png'" />
               <div class="client-name">
                 <strong>${escapeHTML(member.name)}</strong>
                 <span>${escapeHTML(getJobDisplayName(member))}</span>
@@ -910,50 +1046,23 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
 
             <div class="client-card-details">
-              <p>
-                <strong>الهاتف:</strong>
-                ${escapeHTML(member.mobile)}
-              </p>
-
-              <p>
-                <strong>الرقم القومي:</strong>
-                ${escapeHTML(member.nationalId)}
-              </p>
-
-              <p>
-                <strong>الجنسية:</strong>
-                ${escapeHTML(member.nationality)}
-              </p>
-
-              <p>
-                <strong>العنوان:</strong>
-                ${escapeHTML(member.address || "غير محدد")}
-              </p>
-
-              <p>
-                <strong>الحالة:</strong>
-                ${member.active ? "نشط" : "غير نشط"}
+              <p><strong>رقم العميل:</strong> ${escapeHTML(String(member.id || '').slice(-8))}</p>
+              <p><strong>الهاتف:</strong> ${escapeHTML(member.mobile)}</p>
+              <p><strong>النوع:</strong> ${typeLabel(member.clientType)}</p>
+              <p><strong>عدد القضايا:</strong> ${caseCount(member)}</p>
+              <p><strong>تاريخ التسجيل:</strong> ${escapeHTML(member.registrationDate || formatDate(member.createdAt))}</p>
+              <p><strong>الحالة:</strong>
+                <span class="status-badge ${member.active ? "status-active" : "status-inactive"}">
+                  <span class="status-dot"></span>
+                  ${member.active ? "نشط" : "غير نشط"}
+                </span>
               </p>
             </div>
 
-            <div class="row-actions">
-              <button
-                type="button"
-                class="secondary-button"
-                data-action="edit"
-                data-id="${escapeHTML(member.id)}"
-              >
-                تعديل
-              </button>
-
-              <button
-                type="button"
-                class="secondary-button"
-                data-action="delete"
-                data-id="${escapeHTML(member.id)}"
-              >
-                حذف
-              </button>
+            <div class="client-card-actions">
+              <button class="secondary-button" type="button" data-action="details" data-id="${member.id}">التفاصيل</button>
+              <button class="secondary-button" type="button" data-action="edit" data-id="${member.id}">تعديل</button>
+              <button class="danger-button" type="button" data-action="delete" data-id="${member.id}">حذف</button>
             </div>
           </article>
         `
@@ -965,18 +1074,158 @@ document.addEventListener("DOMContentLoaded", () => {
      16. RENDER STATISTICS
   ========================= */
 
+  function getCasesSafe() {
+    try { return (window.MizanData && typeof window.MizanData.getCases === 'function') ? window.MizanData.getCases() : JSON.parse(localStorage.getItem('mizan_cases') || '[]'); }
+    catch { return []; }
+  }
+
+  function countClientsWithCases() {
+    return getLinkedClients().length;
+  }
+
+  function countNewClients() {
+    const now = Date.now();
+    const days30 = 30 * 24 * 60 * 60 * 1000;
+    return members.filter((m) => {
+      const d = new Date(m.registrationDate || m.createdAt || 0).getTime();
+      return d && (now - d) <= days30;
+    }).length;
+  }
+
+  function getClientCases(member) {
+    const cases = getCasesSafe();
+    const seen = new Set();
+    return cases.filter((cc) => {
+      const id = String(cc && cc.id ? cc.id : JSON.stringify(cc));
+      if (seen.has(id)) return false;
+      const linked = String(cc && cc.clientId) === String(member.id) ||
+        (!cc.clientId && normalizeText(cc && cc.clientName) === normalizeText(member.name));
+      if (linked) seen.add(id);
+      return linked;
+    });
+  }
+
+  function normalizeSearch(value = "") {
+    return String(value).trim().toLowerCase();
+  }
+
+  function matchesClientSearch(member, query) {
+    const q = normalizeSearch(query);
+    if (!q) return true;
+    const hay = [
+      member.name,
+      member.mobile,
+      member.altPhone,
+      member.email,
+      member.nationalId,
+      member.id,
+      getJobDisplayName(member),
+      member.nationality,
+      member.address,
+      member.clientType === 'company' ? 'شركة company' : (member.clientType === 'other' ? 'أخرى other' : 'فرد individual')
+    ].map((v) => normalizeSearch(v)).join(' ');
+    return hay.includes(q);
+  }
+
+  function getLinkedClients() {
+    const seen = new Set();
+    return members.filter((member) => {
+      const id = String(member.id);
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return getClientCases(member).length > 0;
+    });
+  }
+
+  function getRecentClients(limit = 5) {
+    return [...members]
+      .sort((a, b) => {
+        const da = new Date(a.createdAt || a.registrationDate || 0).getTime() || 0;
+        const db = new Date(b.createdAt || b.registrationDate || 0).getTime() || 0;
+        return db - da;
+      })
+      .slice(0, limit);
+  }
+
+  function renderLinkedClients() {
+    if (!elements.linkedClientsList) return;
+    const q = normalizeSearch(linkedClientsSearch);
+    const linkedBase = getLinkedClients()
+      .sort((a, b) => getClientCases(b).length - getClientCases(a).length || String(a.name||'').localeCompare(String(b.name||''), 'ar'));
+    const linked = linkedBase.filter((member) => matchesClientSearch(member, q));
+    if (elements.linkedClientsCount) elements.linkedClientsCount.textContent = String(linkedBase.length);
+    if (elements.linkedClientsSearchClear) elements.linkedClientsSearchClear.hidden = !q;
+    if (!linked.length) {
+      elements.linkedClientsList.innerHTML = q
+        ? '<div class="insight-empty">لا توجد نتائج مطابقة.</div>'
+        : '<div class="insight-empty">لا يوجد عملاء مرتبطون بقضايا حاليًا.</div>';
+      return;
+    }
+    elements.linkedClientsList.innerHTML = linked.slice(0, q ? 20 : 6).map((member) => {
+      const count = getClientCases(member).length;
+      const sub = escapeHTML(getJobDisplayName(member) || member.mobile || '');
+      return `
+        <div class="insight-item" data-action="details" data-id="${escapeHTML(member.id)}" role="button" tabindex="0">
+          <div class="insight-item-main">
+            <img class="insight-avatar" src="${safeImageSource(member.image)}" alt="${escapeHTML(member.name || '')}" onerror="this.src='../pic/images.png'" />
+            <div class="insight-meta">
+              <span class="insight-name">${escapeHTML(member.name || '-')}</span>
+              <span class="insight-sub">${sub || '&nbsp;'}</span>
+            </div>
+          </div>
+          <div class="insight-side">
+            <span class="insight-pill">${count} قضية</span>
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderRecentClients() {
+    if (!elements.recentClientsList) return;
+    const q = normalizeSearch(recentClientsSearch);
+    const recentBase = [...members].sort((a, b) => {
+      const da = new Date(a.createdAt || a.registrationDate || 0).getTime() || 0;
+      const db = new Date(b.createdAt || b.registrationDate || 0).getTime() || 0;
+      return db - da;
+    });
+    const recent = (q ? recentBase.filter((member) => matchesClientSearch(member, q)).slice(0, 20) : recentBase.slice(0, 5));
+    if (elements.recentClientsCount) elements.recentClientsCount.textContent = String(q ? recent.length : Math.min(recentBase.length, 5));
+    if (elements.recentClientsSearchClear) elements.recentClientsSearchClear.hidden = !q;
+    if (!recent.length) {
+      elements.recentClientsList.innerHTML = q
+        ? '<div class="insight-empty">لا توجد نتائج مطابقة.</div>'
+        : '<div class="insight-empty">لا يوجد عملاء مضافون حديثًا.</div>';
+      return;
+    }
+    elements.recentClientsList.innerHTML = recent.map((member) => {
+      const typeLabel = member.clientType === 'company' ? 'شركة' : (member.clientType === 'other' ? 'أخرى' : 'فرد');
+      const date = escapeHTML(member.registrationDate || formatDate(member.createdAt) || '-');
+      return `
+        <div class="insight-item" data-action="details" data-id="${escapeHTML(member.id)}" role="button" tabindex="0">
+          <div class="insight-item-main">
+            <img class="insight-avatar" src="${safeImageSource(member.image)}" alt="${escapeHTML(member.name || '')}" onerror="this.src='../pic/images.png'" />
+            <div class="insight-meta">
+              <span class="insight-name">${escapeHTML(member.name || '-')}</span>
+              <span class="insight-sub">${escapeHTML(typeLabel)} • ${date}</span>
+            </div>
+          </div>
+          <div class="insight-side">
+            <span class="insight-pill muted">${date}</span>
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
   function renderStatistics() {
     const total = members.length;
-
-    const active = members.filter(
-      (member) => member.active
-    ).length;
-
+    const active = members.filter((member) => member.active).length;
     const inactive = total - active;
-
-    elements.totalUsers.textContent = total;
-    elements.activeUsers.textContent = active;
-    elements.inactiveUsers.textContent = inactive;
+    if (elements.totalUsers) elements.totalUsers.textContent = total;
+    if (elements.activeUsers) elements.activeUsers.textContent = active;
+    if (elements.inactiveUsers) elements.inactiveUsers.textContent = inactive;
+    if (elements.clientsWithCases) elements.clientsWithCases.textContent = countClientsWithCases();
+    if (elements.newClients) elements.newClients.textContent = countNewClients();
   }
 
   /* =========================
@@ -1027,6 +1276,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderAll() {
     renderStatistics();
+    renderLinkedClients();
+    renderRecentClients();
 
     const filteredMembers = getFilteredMembers();
 
@@ -1059,6 +1310,10 @@ document.addEventListener("DOMContentLoaded", () => {
     closeClientModal
   );
 
+  elements.closeDetails?.addEventListener("click", closeDetailsModal);
+  elements.closeDetailsBtn?.addEventListener("click", closeDetailsModal);
+  elements.detailsOverlay?.addEventListener("click", closeDetailsModal);
+
   elements.overlay.addEventListener(
     "click",
     closeClientModal
@@ -1089,6 +1344,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   // الترتيب
+  elements.clientTypeFilter?.addEventListener("change", () => { currentPage = 1; renderAll(); });
   elements.sortFilter.addEventListener(
     "change",
     () => {
@@ -1101,13 +1357,58 @@ document.addEventListener("DOMContentLoaded", () => {
   elements.pageSize?.addEventListener(
     "change",
     () => {
-      pageSize = Number(elements.pageSize.value) || DEFAULT_PAGE_SIZE;
+      const v = elements.pageSize.value; pageSize = (v === 'all') ? 999999 : (Number(v) || DEFAULT_PAGE_SIZE);
       currentPage = 1;
       renderAll();
     }
   );
 
   // الصفحة السابقة
+  function getPrintFilterSummary() {
+    const parts = [];
+    const query = elements.searchInput?.value.trim();
+    const statusValue = elements.statusFilter?.value || "all";
+    const typeValue = elements.clientTypeFilter?.value || "all";
+    const sortValue = elements.sortFilter?.value || "newest";
+    if (query) parts.push('بحث: ' + query);
+    if (statusValue === 'active') parts.push('الحالة: نشط');
+    if (statusValue === 'inactive') parts.push('الحالة: غير نشط');
+    if (typeValue === 'individual') parts.push('النوع: أفراد');
+    if (typeValue === 'company') parts.push('النوع: شركات');
+    if (typeValue === 'other') parts.push('النوع: أخرى');
+    if (sortValue === 'name-asc') parts.push('الترتيب: الاسم أ-ي');
+    if (sortValue === 'name-desc') parts.push('الترتيب: الاسم ي-أ');
+    if (sortValue === 'newest') parts.push('الترتيب: الأحدث إضافة');
+    if (sortValue === 'oldest') parts.push('الترتيب: الأقدم إضافة');
+    return parts.length ? parts.join(' | ') : 'كل العملاء';
+  }
+
+  function updatePrintHeader() {
+    const filtered = getFilteredMembers();
+    const now = new Date();
+    const formatted = now.toLocaleString("ar-EG", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    if (elements.printGeneratedAt) elements.printGeneratedAt.textContent = formatted;
+    if (elements.printResultCount) elements.printResultCount.textContent = String(filtered.length);
+    if (elements.printTotalCount) elements.printTotalCount.textContent = String(members.length);
+    if (elements.printFilterSummary) elements.printFilterSummary.textContent = getPrintFilterSummary();
+  }
+
+  elements.printReportBtn?.addEventListener("click", () => {
+    updatePrintHeader();
+    document.body.classList.add("print-mode");
+    window.print();
+  });
+
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("print-mode");
+  });
   elements.previousPage?.addEventListener(
     "click",
     () => {
@@ -1140,11 +1441,24 @@ document.addEventListener("DOMContentLoaded", () => {
       "[data-action][data-id]"
     );
 
-    if (!button) return;
+    if (!button) {
+      const row = event.target.closest('[data-member-id]');
+      if (!row || event.target.closest('a,button,input,select,textarea,label')) return;
+      const id = row.getAttribute('data-member-id');
+      const m = members.find((x)=> String(x.id)===String(id));
+      if (m) openDetailsModal(m);
+      return;
+    }
 
     const action = button.dataset.action;
     const id = button.dataset.id;
 
+    if (action === "details") {
+      const m = members.find((x)=> String(x.id)===String(id));
+      if(!m) return;
+      openDetailsModal(m);
+      return;
+    }
     if (action === "edit") {
       editClient(id);
     }
@@ -1154,12 +1468,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // إغلاق النافذة بزر Escape
+  // إغلاق النافذة بزر Escape (تفاصيل العميل أولاً ثم نموذج العميل)
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      elements.modal.classList.contains("is-visible")
-    ) {
+    if (event.key !== "Escape") return;
+    if (elements.detailsModal?.classList.contains("is-visible")) {
+      event.preventDefault();
+      closeDetailsModal();
+      return;
+    }
+    if (elements.modal?.classList.contains("is-visible")) {
+      event.preventDefault();
       closeClientModal();
     }
   });
@@ -1170,6 +1488,28 @@ document.addEventListener("DOMContentLoaded", () => {
       if (elements.modal.classList.contains("is-visible")) {
         populateJobDropdown(elements.jobId.value);
       }
+      return;
+    }
+    if (event.key === STORAGE_KEY || event.key === (window.MizanData?.CASES_KEY || 'mizan_cases')) {
+      if (event.key === STORAGE_KEY) {
+        try { loadMembers(); } catch {}
+      }
+      renderAll();
+    }
+  });
+
+  window.addEventListener('mizan:data-changed', (e) => {
+    const key = e?.detail?.key;
+    if (!key || key === STORAGE_KEY || key === (window.MizanData?.CASES_KEY || 'mizan_cases')) {
+      if (key === STORAGE_KEY) { try { loadMembers(); } catch {} }
+      renderAll();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.insight-item[data-action][data-id]')) {
+      e.preventDefault();
+      e.target.closest('.insight-item[data-action][data-id]').click();
     }
   });
 
@@ -1186,5 +1526,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderAll();
 
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const clientId = String(params.get('clientId') || '').trim();
+    if (!clientId) return;
+    const member = members.find((m) => String(m.id) === String(clientId));
+    if (member) {
+      const filtered = getFilteredMembers();
+      const idx = filtered.findIndex((m) => String(m.id) === String(member.id));
+      const ps = (pageSize === 999999) ? Math.max(filtered.length, 1) : (pageSize || DEFAULT_PAGE_SIZE);
+      if (idx >= 0) currentPage = Math.floor(idx / ps) + 1;
+      renderAll();
+      openDetailsModal(member);
+      // highlight row if present
+      setTimeout(() => {
+        const row = document.querySelector('[data-member-id="' + CSS.escape(member.id) + '"]');
+        if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.style.outline = '2px solid #3b82f6'; row.style.outlineOffset = '-2px'; }
+      }, 120);
+    } else {
+      showToast('لم يتم العثور على العميل المطلوب.', 'error');
+    }
+  }
+
+  // Independent section searches
+  elements.linkedClientsSearchInput?.addEventListener('input', (e) => {
+    linkedClientsSearch = e.target.value || '';
+    renderLinkedClients();
+  });
+  elements.recentClientsSearchInput?.addEventListener('input', (e) => {
+    recentClientsSearch = e.target.value || '';
+    renderRecentClients();
+  });
+  elements.linkedClientsSearchClear?.addEventListener('click', () => {
+    linkedClientsSearch = '';
+    if (elements.linkedClientsSearchInput) elements.linkedClientsSearchInput.value = '';
+    renderLinkedClients();
+    elements.linkedClientsSearchInput?.focus();
+  });
+  elements.recentClientsSearchClear?.addEventListener('click', () => {
+    recentClientsSearch = '';
+    if (elements.recentClientsSearchInput) elements.recentClientsSearchInput.value = '';
+    renderRecentClients();
+    elements.recentClientsSearchInput?.focus();
+  });
+
+  applyUrlParams();
+
   console.log("MIZAN Clients System Initialized Successfully");
 });
+
+
+
+
+
+
+
+
+
+
+
+
+

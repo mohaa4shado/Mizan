@@ -57,11 +57,7 @@
 
       <section class="stats-grid" aria-label="ملخص العملاء">
         <article class="stat-card">
-          <span
-            class="stat-icon blue material-symbols-outlined"
-            aria-hidden="true"
-            >groups</span
-          >
+          <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">groups</span>
           <div>
             <p>إجمالي العملاء</p>
             <strong id="totalUsers">0</strong>
@@ -69,31 +65,74 @@
           <span class="stat-caption">عميل مسجّل</span>
         </article>
         <article class="stat-card">
-          <span
-            class="stat-icon green material-symbols-outlined"
-            aria-hidden="true"
-            >verified_user</span
-          >
+          <span class="stat-icon green material-symbols-outlined" aria-hidden="true">verified_user</span>
           <div>
-            <p>عملاء نشطون</p>
+            <p>العملاء النشطون</p>
             <strong id="activeUsers">0</strong>
           </div>
           <span class="stat-caption">حساب نشط</span>
         </article>
         <article class="stat-card">
-          <span
-            class="stat-icon amber material-symbols-outlined"
-            aria-hidden="true"
-            >person_off</span
-          >
+          <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">gavel</span>
           <div>
-            <p>غير نشطين</p>
-            <strong id="inactiveUsers">0</strong>
+            <p>عملاء مرتبطون بقضايا</p>
+            <strong id="clientsWithCases">0</strong>
           </div>
-          <span class="stat-caption">حساب غير نشط</span>
+          <span class="stat-caption">لديهم قضايا</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon amber material-symbols-outlined" aria-hidden="true">person_add</span>
+          <div>
+            <p>العملاء المضافون حديثاً</p>
+            <strong id="newClients">0</strong>
+          </div>
+          <span class="stat-caption">آخر 30 يوم</span>
         </article>
       </section>
 
+      <section class="insights-grid" aria-label="ملخصات العملاء">
+        <article class="insight-panel">
+          <div class="insight-panel-heading">
+            <div>
+              <span class="eyebrow">ارتباط القضايا</span>
+              <h2>عملاء مرتبطون بقضايا</h2>
+              <p>العملاء الذين لديهم قضية واحدة أو أكثر مسجلة في النظام.</p>
+            </div>
+            <span class="insight-count" id="linkedClientsCount">0</span>
+          </div>
+          <div class="section-search">
+            <label class="section-search-box" for="linkedClientsSearchInput">
+              <span class="material-symbols-outlined section-search-icon" aria-hidden="true">search</span>
+              <input id="linkedClientsSearchInput" type="search" placeholder="ابحث في العملاء المرتبطين بالقضايا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
+              <button type="button" id="linkedClientsSearchClear" class="section-search-clear" aria-label="مسح البحث" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </label>
+          </div>
+          <div id="linkedClientsList" class="insight-list" aria-live="polite"></div>
+        </article>
+
+        <article class="insight-panel">
+          <div class="insight-panel-heading">
+            <div>
+              <span class="eyebrow">أحدث الإضافات</span>
+              <h2>العملاء المضافون حديثًا</h2>
+              <p>آخر العملاء المسجلين مرتبين حسب تاريخ الإضافة.</p>
+            </div>
+            <span class="insight-count amber" id="recentClientsCount">0</span>
+          </div>
+          <div class="section-search">
+            <label class="section-search-box" for="recentClientsSearchInput">
+              <span class="material-symbols-outlined section-search-icon" aria-hidden="true">search</span>
+              <input id="recentClientsSearchInput" type="search" placeholder="ابحث في العملاء المضافين حديثًا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
+              <button type="button" id="recentClientsSearchClear" class="section-search-clear" aria-label="مسح البحث" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </label>
+          </div>
+          <div id="recentClientsList" class="insight-list" aria-live="polite"></div>
+        </article>
+      </section>
       <section class="directory-panel">
         <div class="directory-heading">
           <div>
@@ -103,50 +142,95 @@
           <span class="live-indicator"><span></span>تحديث مباشر</span>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar" aria-label="أدوات البحث والتصفية">
           <label class="search-box" for="searchInput">
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >search</span
-            >
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
             <input
               id="searchInput"
               type="search"
               placeholder="ابحث بالاسم أو الهاتف أو الرقم القومي"
               autocomplete="off"
             />
-            <kbd>⌕</kbd>
+            <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
           </label>
-          <label class="select-control">
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >filter_list</span
-            >
-            <select id="statusFilter" aria-label="تصفية حسب الحالة">
-              <option value="all">كل الحالات</option>
-              <option value="active">نشط</option>
-              <option value="inactive">غير نشط</option>
-            </select>
-          </label>
-          <label class="select-control">
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >sort</span
-            >
-            <select id="sortFilter" aria-label="ترتيب العملاء">
-              <option value="newest">الأحدث إضافة</option>
-              <option value="name-asc">الاسم: أ إلى ي</option>
-              <option value="name-desc">الاسم: ي إلى أ</option>
-            </select>
-          </label>
+
+          <div class="toolbar-actions">
+            <label class="select-control" for="statusFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
+              <span class="control-label">الحالة</span>
+              <select id="statusFilter" aria-label="تصفية حسب الحالة">
+                <option value="all">كل الحالات</option>
+                <option value="active">نشط</option>
+                <option value="inactive">غير نشط</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="clientTypeFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+              <span class="control-label">النوع</span>
+              <select id="clientTypeFilter" aria-label="تصفية حسب نوع العميل">
+                <option value="all">كل الأنواع</option>
+                <option value="individual">عملاء أفراد</option>
+                <option value="company">عملاء شركات</option>
+                <option value="other">أخرى</option>
+              </select>
+            </label>
+            <label class="select-control" for="sortFilter">
+              <span class="material-symbols-outlined" aria-hidden="true">swap_vert</span>
+              <span class="control-label">الترتيب</span>
+              <select id="sortFilter" aria-label="ترتيب العملاء">
+                <option value="newest">الأحدث إضافة</option>
+                <option value="oldest">الأقدم إضافة</option>
+                <option value="name-asc">الاسم: أ إلى ي</option>
+                <option value="name-desc">الاسم: ي إلى أ</option>
+              </select>
+            </label>
+
+            <label class="select-control" for="pageSize">
+              <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+              <span class="control-label">العرض</span>
+              <select id="pageSize" aria-label="عدد العملاء في الصفحة">
+                <option value="10">10 سجلات</option>
+                <option value="25">25 سجل</option>
+                <option value="50">50 سجل</option>
+                <option value="all">الكل</option>
+              </select>
+            </label>
+
+            <button id="printReportBtn" class="secondary-button print-button" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span class="print-button-text">طباعة التقرير</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="printReportHeader" class="print-report-header" aria-hidden="true">
+          <div class="print-report-brand">
+            <div class="print-report-logo">ميزان</div>
+            <div>
+              <h2>تقرير العملاء</h2>
+              <p>ملخص بيانات العملاء وفق عوامل التصفية الحالية</p>
+            </div>
+          </div>
+          <div class="print-report-meta">
+            <p><span>تاريخ الطباعة:</span> <strong id="printGeneratedAt">-</strong></p>
+            <p><span>عدد النتائج:</span> <strong id="printResultCount">0</strong></p>
+            <p><span>إجمالي العملاء:</span> <strong id="printTotalCount">0</strong></p>
+            <p class="print-report-meta-wide"><span>عوامل التصفية:</span> <strong id="printFilterSummary">كل العملاء</strong></p>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th scope="col">العميل</th>
-                <th scope="col">الوظيفة</th>
+                <th scope="col">رقم العميل</th>
+                <th scope="col">اسم العميل</th>
                 <th scope="col">رقم الهاتف</th>
-                <th scope="col">الرقم القومي</th>
-                <th scope="col">الجنسية</th>
+                <th scope="col">نوع العميل</th>
+                <th scope="col">الوظيفة</th>
+                <th scope="col">عدد القضايا</th>
+                <th scope="col">تاريخ التسجيل</th>
                 <th scope="col">الحالة</th>
                 <th scope="col">الإجراءات</th>
               </tr>
@@ -159,24 +243,14 @@
 
         <div class="directory-footer">
           <p id="resultsSummary" aria-live="polite">عرض 0 من 0 عميل</p>
-          <div class="pagination">
-            <label class="page-size-control">
-              <span>لكل صفحة</span>
-              <select id="pageSize" aria-label="عدد العملاء في الصفحة">
-                <option value="6">6</option>
-                <option value="12">12</option>
-                <option value="24">24</option>
-              </select>
-            </label>
+          <div class="pagination" aria-label="التنقل بين الصفحات">
             <button
               id="previousPage"
               class="page-button"
               type="button"
               aria-label="الصفحة السابقة"
             >
-              <span class="material-symbols-outlined" aria-hidden="true"
-                >chevron_right</span
-              >
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
             <span id="pageIndicator" class="page-indicator">1 / 1</span>
             <button
@@ -185,9 +259,7 @@
               type="button"
               aria-label="الصفحة التالية"
             >
-              <span class="material-symbols-outlined" aria-hidden="true"
-                >chevron_left</span
-              >
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
             </button>
           </div>
         </div>
@@ -228,18 +300,19 @@
         </button>
       </div>
 
-      <form id="memberForm" class="mt-10" >
+            <form id="memberForm" class="mt-10" >
         <div class="form-grid">
           <label class="form-field">
             <span>الاسم الكامل <b>*</b></span>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              maxlength="100"
-              placeholder="مثال: أحمد محمد"
-              required
-            />
+            <input id="name" name="name" type="text" maxlength="100" placeholder="مثال: أحمد محمد" required />
+          </label>
+          <label class="form-field">
+            <span>نوع العميل <b>*</b></span>
+            <select id="clientType" name="clientType" required>
+              <option value="individual">عميل فرد</option>
+              <option value="company">عميل شركة</option>
+              <option value="other">أخرى</option>
+            </select>
           </label>
           <label class="form-field">
             <span>الوظيفة <b>*</b></span>
@@ -249,66 +322,45 @@
           </label>
           <label class="form-field">
             <span>رقم الهاتف <b>*</b></span>
-            <input
-              id="mobile"
-              name="mobile"
-              type="tel"
-              inputmode="tel"
-              maxlength="20"
-              placeholder="مثال: 01012345678"
-              required
-            />
+            <input id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" placeholder="مثال: 01012345678" required />
+          </label>
+          <label class="form-field">
+            <span>رقم هاتف بديل</span>
+            <input id="altPhone" name="altPhone" type="tel" inputmode="tel" maxlength="20" placeholder="رقم إضافي (اختياري)" />
+          </label>
+          <label class="form-field">
+            <span>البريد الإلكتروني</span>
+            <input id="email" name="email" type="email" maxlength="120" placeholder="example@email.com" />
           </label>
           <label class="form-field">
             <span>الرقم القومي <b>*</b></span>
-            <input
-              id="nationalId"
-              name="nationalId"
-              type="text"
-              inputmode="numeric"
-              maxlength="25"
-              placeholder="رقم الهوية"
-              required
-            />
+            <input id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="25" placeholder="رقم الهوية" required />
           </label>
           <label class="form-field">
             <span>الجنسية <b>*</b></span>
-            <input
-              id="nationality"
-              name="nationality"
-              type="text"
-              maxlength="60"
-              placeholder="الجنسية"
-              required
-            />
+            <input id="nationality" name="nationality" type="text" maxlength="60" placeholder="الجنسية" required />
           </label>
           <label class="form-field">
             <span>العنوان</span>
-            <input
-              id="address"
-              name="address"
-              type="text"
-              maxlength="160"
-              placeholder="المدينة أو العنوان"
-            />
+            <input id="address" name="address" type="text" maxlength="160" placeholder="المدينة أو العنوان" />
+          </label>
+          <label class="form-field">
+            <span>تاريخ التسجيل</span>
+            <input id="registrationDate" name="registrationDate" type="date" />
           </label>
         </div>
 
         <label class="form-field image-field">
           <span>صورة العميل <small>اختياري · حتى 2 ميجابايت</small></span>
           <div class="image-picker">
-            <img
-              id="imagePreview"
-              src="../pic/images.png"
-              alt="معاينة صورة العميل"
-            />
-            <input
-              id="image"
-              name="image"
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/gif"
-            />
+            <img id="imagePreview" src="../pic/images.png" alt="معاينة صورة العميل" />
+            <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
           </div>
+        </label>
+
+        <label class="form-field" style="margin-top:14px;">
+          <span>ملاحظات</span>
+          <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="ملاحظات إضافية عن العميل" style="width:100%;min-height:90px;resize:vertical;border:1px solid #e6edf3;border-radius:12px;padding:12px;background:#f8fafc;font:inherit;"></textarea>
         </label>
 
         <label id="activeField" class="active-field hidden">
@@ -325,6 +377,28 @@
           </button>
         </div>
       </form>
+    </section>
+
+    <div id="clientDetailsOverlay" class="client-overlay mizan-overlay" aria-hidden="true"></div>
+    <section id="clientDetailsModal" class="client-modal mizan-modal" role="dialog" aria-modal="true" aria-labelledby="clientDetailsTitle" aria-hidden="true">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">ملف العميل</span>
+          <h2 id="clientDetailsTitle">تفاصيل العميل</h2>
+          <p>عرض كامل لبيانات العميل والقضايا المرتبطة.</p>
+        </div>
+        <button id="closeClientDetails" class="icon-button close-modal" type="button" aria-label="إغلاق">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="clientDetailsBody" class="client-details-body" style="padding:8px 4px 0;"></div>
+      <div class="modal-actions" style="margin-top:18px;">
+        <a id="clientDetailsCasesLink" class="primary-button" href="court.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+          <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+          عرض كل القضايا
+        </a>
+        <button id="closeClientDetailsBtn" class="secondary-button" type="button">إغلاق</button>
+      </div>
     </section>
 
     <div
@@ -380,3 +454,5 @@
     </script>
   </body>
 </html>
+
+

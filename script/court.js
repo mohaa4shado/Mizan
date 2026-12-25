@@ -118,6 +118,8 @@ const modal = $("caseModal");
 const overlay = $("caseOverlay");
 const form = $("caseForm");
 const clientSelect = $("clientId");
+const clientSearchInput = $("clientSearch");
+const clientSearchResults = $("clientSearchResults");
 
 const searchInput = $("searchInput");
 const statusFilter = $("statusFilter");
@@ -241,6 +243,8 @@ function normalizeCase(item, index = 0) {
       : "قيد المتابعة",
     opponentName: String(safeItem.opponentName || ""),
     opponentPhone: normalizePhone(safeItem.opponentPhone),
+    opponentLawyer: String(safeItem.opponentLawyer || ""),
+    opponentLawyerPhone: normalizePhone(safeItem.opponentLawyerPhone),
     notes: String(safeItem.notes || ""),
   };
 }
@@ -396,14 +400,76 @@ function applySelectedClient() {
   if (!clientSelect || !form) return;
 
   const selected = clientSelect.selectedOptions[0];
-  if (!selected || !selected.value) return;
+  if (!selected || !selected.value) {
+    if (clientSearchInput) {
+      clientSearchInput.value = "";
+    }
+    return;
+  }
 
   const client = getClientById(selected.value);
   if (!client) return;
 
+  if (clientSearchInput) {
+    clientSearchInput.value = client.name;
+  }
   form.elements.clientName.value = client.name;
   form.elements.clientPhone.value = client.mobile;
+  hideClientSearchResults();
   hideFormError();
+}
+
+function hideClientSearchResults() {
+  if (!clientSearchResults) return;
+  clientSearchResults.classList.add("hidden");
+  clientSearchResults.innerHTML = "";
+}
+
+function selectClientFromSearch(client) {
+  if (!client || !clientSelect) return;
+  clientSelect.value = client.id;
+  applySelectedClient();
+}
+
+function renderClientSearchResults(query = "") {
+  if (!clientSearchResults) return;
+
+  const normalizedQuery = normalizeText(query);
+  const clients = getStoredClients()
+    .filter((client) => {
+      if (!normalizedQuery) return true;
+      return normalizeText(`${client.name} ${client.mobile} ${client.id}`).includes(normalizedQuery);
+    })
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"))
+    .slice(0, 20);
+
+  if (!normalizedQuery) {
+    hideClientSearchResults();
+    return;
+  }
+
+  if (!clients.length) {
+    clientSearchResults.innerHTML = `
+      <button type="button" class="client-search-empty" disabled>
+        لا يوجد عميل مطابق
+      </button>
+    `;
+  } else {
+    clientSearchResults.innerHTML = clients
+      .map((client) => `
+        <button type="button" class="client-search-result" data-client-id="${escapeHTML(client.id)}">
+          <span class="client-search-avatar">${escapeHTML(String(client.name).trim().charAt(0) || "ع")}</span>
+          <span class="client-search-meta">
+            <strong>${escapeHTML(client.name)}</strong>
+            <small>${escapeHTML(client.mobile || "لا يوجد رقم هاتف")}</small>
+          </span>
+          <span class="material-symbols-outlined client-search-check" aria-hidden="true">person_search</span>
+        </button>
+      `)
+      .join("");
+  }
+
+  clientSearchResults.classList.remove("hidden");
 }
 
 function populateClientFilter() {
@@ -642,7 +708,9 @@ function openCaseDetails(item) {
       detailItem("موضوع الدعوى", escapeHTML(item.subject || "-"), { wide: true }) +
       detailItem("محامي القضية", escapeHTML(item.lawyer || "-")) +
       detailItem("اسم الخصم", escapeHTML(item.opponentName || "-")) +
-      detailItem("هاتف الخصم", escapeHTML(item.opponentPhone || "-"), { ltr: true }),
+      detailItem("هاتف الخصم", escapeHTML(item.opponentPhone || "-"), { ltr: true }) +
+      detailItem("محامي الخصم", escapeHTML(item.opponentLawyer || "-")) +
+      detailItem("هاتف محامي الخصم", escapeHTML(item.opponentLawyerPhone || "-"), { ltr: true }),
     ),
     detailSection(
       "verified_user",
@@ -964,6 +1032,11 @@ function openCaseModal(item = null) {
     item?.clientId,
     resolveClient(item)?.name || item?.clientName || "",
   );
+  hideClientSearchResults();
+  if (clientSearchInput) {
+    const selectedClient = item?.clientId ? getClientById(item.clientId) : null;
+    clientSearchInput.value = selectedClient?.name || item?.clientName || "";
+  }
 
   if ($("caseModalTitle")) {
     $("caseModalTitle").textContent = item ? "تعديل القضية" : "إضافة قضية جديدة";
@@ -994,6 +1067,8 @@ function closeCaseModal(restoreFocus = true) {
     submitButton.disabled = false;
   }
   form?.reset();
+  if (clientSearchInput) clientSearchInput.value = "";
+  hideClientSearchResults();
   hideFormError();
   if (!restoreFocus) previousFocusElement = null;
 }
@@ -1199,6 +1274,34 @@ editFromDetailsBtn?.addEventListener("click", () => {
 
 form?.addEventListener("submit", handleSubmit);
 clientSelect?.addEventListener("change", applySelectedClient);
+clientSearchInput?.addEventListener("input", () => {
+  const query = clientSearchInput.value;
+  if (!query.trim()) {
+    if (clientSelect) clientSelect.value = "";
+  }
+  renderClientSearchResults(query);
+});
+clientSearchInput?.addEventListener("focus", () => {
+  if (clientSearchInput.value.trim()) {
+    renderClientSearchResults(clientSearchInput.value);
+  }
+});
+clientSearchResults?.addEventListener("mousedown", (event) => {
+  const button = event.target.closest("[data-client-id]");
+  if (!button) return;
+  event.preventDefault();
+  const client = getClientById(button.dataset.clientId);
+  if (client) selectClientFromSearch(client);
+});
+document.addEventListener("mousedown", (event) => {
+  if (
+    clientSearchResults &&
+    !event.target.closest("#clientSearchResults") &&
+    !event.target.closest("#clientSearch")
+  ) {
+    hideClientSearchResults();
+  }
+});
 
 table?.addEventListener("click", handleAction);
 cards?.addEventListener("click", handleAction);

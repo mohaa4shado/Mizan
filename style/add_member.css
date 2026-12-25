@@ -54,6 +54,9 @@ body {
 
 .home-link .material-symbols-outlined {
   font-size: 1.35rem;
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
 }
 
 .profile-avatar img {

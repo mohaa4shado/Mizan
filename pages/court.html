@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f7ff" />
     <title>MIZAN | إدارة القضايا</title>
-    <link rel="icon" href="../pic/Mizan Logo 02.png" />
+    <link rel="icon" href="../pic/Mizan Logo 02.png" />c
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
       rel="stylesheet"
@@ -274,164 +274,275 @@
         </button>
       </div>
 
-      <form id="caseForm">
-        <div id="caseFormError" class="form-error" role="alert" hidden></div>
-        <div class="form-grid">
-          <label class="form-field full-field"
-            ><span>العميل المسجل</span
-            ><select name="clientId" id="clientId">
-              <option value="">اختر عميلاً مسجلاً (اختياري)</option>
-            </select>
-            <small class="field-hint">سيتم تعبئة اسم العميل وهاتفه تلقائياً من بيانات العميل المحدد.</small></label
-          >
+    
+<form id="caseForm">
+  <div id="caseFormError" class="form-error" role="alert" hidden></div>
 
-          <a
-            href="clients.html"
-            class="secondary-button add-client-link"
-          >
-            <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
-            إضافة عميل جديد
-          </a>
+  <div class="form-grid">
 
-          <label class="form-field"
-            ><span>اسم العميل <b>*</b></span
-            ><input
-              name="clientName"
-              required
-              maxlength="100"
-              placeholder="الاسم بالكامل"
-          /></label>
-          <label class="form-field"
-            ><span>صفة العميل <b>*</b></span
-            ><select name="clientRole" required>
-              <option value="">اختر الصفة</option>
-              <option>مدعي</option>
-              <option>مدعى عليه</option>
-              <option>طاعن</option>
-              <option>مطعون ضده</option>
-              <option>متهم</option>
-              <option>مجني عليه</option>
-              <option>مستأنف</option>
-              <option>مستأنف ضده</option>
-            </select></label
-          >
-          <label class="form-field"
-            ><span>هاتف العميل <b>*</b></span
-            ><input
-              type="tel"
-              name="clientPhone"
-              id="clientPhone"
-              required
-              placeholder="أدخل رقم الهاتف"
-          /></label>
-          <label class="form-field"
-            ><span>تاريخ التسجيل <b>*</b></span
-            ><input name="registrationDate" type="date" required
-          /></label>
-          <label class="form-field"
-            ><span>نوع القضية <b>*</b></span
-            ><select name="caseType" required>
-              <option value="">اختر النوع</option>
-              <option>مدني</option>
-              <option>تجاري</option>
-              <option>جنائي</option>
-              <option>شرعي</option>
-              <option>عمالي</option>
-              <option>إداري</option>
-              <option>أسرة</option>
-              <option>تعويضات</option>
-            </select></label
-          >
-          <label class="form-field"
-            ><span>سنة القضية <b>*</b></span
-            ><input
-              name="caseYear"
-              required
-              maxlength="4"
-              inputmode="numeric"
-              pattern="[0-9]{4}"
-              title="أدخل سنة مكونة من 4 أرقام"
-              placeholder="2026"
-          /></label>
-          <label class="form-field"
-            ><span>رقم القضية <b>*</b></span
-            ><input
-              name="caseNumber"
-              required
-              maxlength="30"
-              placeholder="رقم القضية"
-          /></label>
-          <label class="form-field"
-            ><span>المحكمة <b>*</b></span
-            ><input
-              name="court"
-              required
-              maxlength="100"
-              placeholder="اسم المحكمة"
-          /></label>
-          <label class="form-field"
-            ><span>الدائرة <b>*</b></span
-            ><input
-              name="circuit"
-              required
-              maxlength="100"
-              placeholder="اسم الدائرة"
-          /></label>
-          <label class="form-field full-field"
-            ><span>موضوع الدعوى <b>*</b></span
-            ><input
-              name="subject"
-              required
-              maxlength="200"
-              placeholder="موضوع الدعوى"
-          /></label>
-          <label class="form-field"
-            ><span>محامي القضية <b>*</b></span
-            ><input
-              name="lawyer"
-              required
-              maxlength="100"
-              placeholder="اسم المحامي"
-          /></label>
-          <label class="form-field"
-            ><span>الحالة</span
-            ><select name="status">
-              <option>قيد المتابعة</option>
-              <option>تحتاج متابعة</option>
-              <option>مكتملة</option>
-            </select></label
-          >
-          <label class="form-field"
-            ><span>اسم الخصم</span><input name="opponentName" maxlength="100"
-          /></label>
-          <label class="form-field">
-            <span>هاتف الخصم</span>
-            <input
-              type="tel"
-              name="opponentPhone"
-              id="opponentPhone"
-              placeholder="أدخل رقم هاتف الخصم"
-            />
-          </label>
-          <label class="form-field full-field"
-            ><span>ملاحظات</span
-            ><textarea
-              name="notes"
-              maxlength="500"
-              rows="3"
-              placeholder="ملاحظات إضافية"
-            ></textarea>
-          </label>
-        </div>
-        <div class="modal-actions">
-          <button id="caseSubmitBtn" class="primary-button" type="submit">
-            حفظ القضية
-          </button>
-          <button id="cancelModal" class="secondary-button" type="button">
-            إلغاء
-          </button>
-        </div>
-      </form>
+    <!-- العميل المسجل - بحث بالاسم -->
+    <div class="form-field full-field relative">
+      <label for="clientSearch">
+        <span>العميل المسجل <small>(اختياري)</small></span>
+      </label>
+
+      <div class="relative">
+        <input
+          type="text"
+          id="clientSearch"
+          placeholder="اكتب اسم العميل للبحث..."
+          autocomplete="off"
+        />
+
+        <span class="material-symbols-outlined search-icon"
+          aria-hidden="true">search</span>
+
+        <!-- القائمة الأصلية للحفاظ على توافق المشروع -->
+        <select name="clientId" id="clientId" hidden>
+          <option value="">اختر عميلاً مسجلاً (اختياري)</option>
+        </select>
+
+        <!-- نتائج البحث -->
+        <div
+          id="clientSearchResults"
+          class="hidden absolute top-full right-0 z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-lg"
+        ></div>
+      </div>
+
+      <small class="field-hint">
+        سيتم تعبئة اسم العميل وهاتفه تلقائياً من بيانات العميل المحدد.
+      </small>
+    </div>
+
+    <!-- إضافة عميل جديد -->
+    <a href="clients.html" class="secondary-button add-client-link">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        person_add
+      </span>
+      إضافة عميل جديد
+    </a>
+
+    <!-- اسم العميل -->
+    <label class="form-field">
+      <span>اسم العميل <b>*</b></span>
+      <input
+        name="clientName"
+        required
+        maxlength="100"
+        placeholder="الاسم بالكامل"
+      />
+    </label>
+
+    <!-- صفة العميل -->
+    <label class="form-field">
+      <span>صفة العميل <b>*</b></span>
+      <select name="clientRole" required>
+        <option value="">اختر الصفة</option>
+        <option>مدعي</option>
+        <option>مدعى عليه</option>
+        <option>طاعن</option>
+        <option>مطعون ضده</option>
+        <option>متهم</option>
+        <option>مجني عليه</option>
+        <option>مستأنف</option>
+        <option>مستأنف ضده</option>
+      </select>
+    </label>
+
+    <!-- هاتف العميل -->
+    <label class="form-field">
+      <span>هاتف العميل <b>*</b></span>
+      <input
+        type="tel"
+        name="clientPhone"
+        id="clientPhone"
+        required
+        placeholder="أدخل رقم الهاتف"
+      />
+    </label>
+
+    <!-- تاريخ التسجيل -->
+    <label class="form-field">
+      <span>تاريخ التسجيل <b>*</b></span>
+      <input
+        name="registrationDate"
+        type="date"
+        required
+      />
+    </label>
+
+    <!-- نوع القضية -->
+    <label class="form-field">
+      <span>نوع القضية <b>*</b></span>
+      <select name="caseType" required>
+        <option value="">اختر النوع</option>
+        <option>مدني</option>
+        <option>تجاري</option>
+        <option>جنائي</option>
+        <option>شرعي</option>
+        <option>عمالي</option>
+        <option>إداري</option>
+        <option>أسرة</option>
+        <option>تعويضات</option>
+      </select>
+    </label>
+
+    <!-- سنة القضية -->
+    <label class="form-field">
+      <span>سنة القضية <b>*</b></span>
+      <input
+        name="caseYear"
+        required
+        maxlength="4"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        title="أدخل سنة مكونة من 4 أرقام"
+        placeholder="2026"
+      />
+    </label>
+
+    <!-- رقم القضية -->
+    <label class="form-field">
+      <span>رقم القضية <b>*</b></span>
+      <input
+        name="caseNumber"
+        required
+        maxlength="30"
+        placeholder="رقم القضية"
+      />
+    </label>
+
+    <!-- المحكمة -->
+    <label class="form-field">
+      <span>المحكمة <b>*</b></span>
+      <input
+        name="court"
+        required
+        maxlength="100"
+        placeholder="اسم المحكمة"
+      />
+    </label>
+
+    <!-- الدائرة -->
+    <label class="form-field">
+      <span>الدائرة <b>*</b></span>
+      <input
+        name="circuit"
+        required
+        maxlength="100"
+        placeholder="اسم الدائرة"
+      />
+    </label>
+
+    <!-- موضوع الدعوى -->
+    <label class="form-field full-field">
+      <span>موضوع الدعوى <b>*</b></span>
+      <input
+        name="subject"
+        required
+        maxlength="200"
+        placeholder="موضوع الدعوى"
+      />
+    </label>
+
+    <!-- محامي القضية -->
+    <label class="form-field">
+      <span>محامي القضية <b>*</b></span>
+      <input
+        name="lawyer"
+        required
+        maxlength="100"
+        placeholder="اسم المحامي"
+      />
+    </label>
+
+    <!-- الحالة -->
+    <label class="form-field">
+      <span>الحالة</span>
+      <select name="status">
+        <option>قيد المتابعة</option>
+        <option>تحتاج متابعة</option>
+        <option>مكتملة</option>
+      </select>
+    </label>
+
+    <!-- اسم الخصم -->
+    <label class="form-field">
+      <span>اسم الخصم</span>
+      <input
+        name="opponentName"
+        maxlength="100"
+        placeholder="اسم الخصم"
+      />
+    </label>
+
+    <!-- هاتف الخصم -->
+    <label class="form-field">
+      <span>هاتف الخصم</span>
+      <input
+        type="tel"
+        name="opponentPhone"
+        id="opponentPhone"
+        placeholder="أدخل رقم هاتف الخصم"
+      />
+    </label>
+
+    <!-- اسم محامي الخصم -->
+    <label class="form-field">
+      <span>اسم محامي الخصم</span>
+      <input
+        type="text"
+        name="opponentLawyer"
+        id="opponentLawyer"
+        maxlength="100"
+        placeholder="اسم محامي الخصم"
+      />
+    </label>
+
+    <!-- هاتف محامي الخصم -->
+    <label class="form-field">
+      <span>هاتف محامي الخصم</span>
+      <input
+        type="tel"
+        name="opponentLawyerPhone"
+        id="opponentLawyerPhone"
+        maxlength="20"
+        placeholder="رقم هاتف محامي الخصم"
+      />
+    </label>
+
+    <!-- الملاحظات -->
+    <label class="form-field full-field">
+      <span>ملاحظات</span>
+      <textarea
+        name="notes"
+        maxlength="500"
+        rows="3"
+        placeholder="ملاحظات إضافية"
+      ></textarea>
+    </label>
+
+  </div>
+
+  <!-- أزرار النموذج -->
+  <div class="modal-actions">
+    <button
+      id="caseSubmitBtn"
+      class="primary-button"
+      type="submit"
+    >
+      حفظ القضية
+    </button>
+
+    <button
+      id="cancelModal"
+      class="secondary-button"
+      type="button"
+    >
+      إلغاء
+    </button>
+  </div>
+</form>
     </section>
 
     <div id="caseDetailsOverlay" class="case-overlay mizan-overlay" aria-hidden="true"></div>

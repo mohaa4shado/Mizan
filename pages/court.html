@@ -44,7 +44,7 @@
         <div class="page-heading-copy">
           <span class="eyebrow">لوحة التحكم / القضايا</span>
           <h1>إدارة القضايا</h1>
-          <p>تابع ملفات القضايا وبيانات العملاء من مكان واحد.</p>
+          <p>تابع ملفات القضايا وبيانات الموكلون من مكان واحد.</p>
         </div>
         <div class="heading-actions">
           <button id="openModal" class="primary-button" type="button">
@@ -156,9 +156,9 @@
 
             <label class="select-control" for="clientFilter">
               <span class="material-symbols-outlined" aria-hidden="true">person</span>
-              <span class="control-label">العميل</span>
-              <select id="clientFilter" aria-label="تصفية حسب العميل المرتبط">
-                <option value="all">كل العملاء</option>
+              <span class="control-label">الموكل</span>
+              <select id="clientFilter" aria-label="تصفية حسب الموكل المرتبط">
+                <option value="all">كل الموكلون</option>
               </select>
             </label>
 
@@ -200,8 +200,8 @@
           <table>
             <thead>
               <tr>
-                <th>اسم العميل</th>
-                <th>صفة العميل</th>
+                <th>اسم الموكل</th>
+                <th>صفة الموكل</th>
                 <th>تاريخ التسجيل</th>
                 <th>الرقم المسلسل</th>
                 <th>رقم القضية</th>
@@ -262,7 +262,7 @@
         <div>
           <span class="eyebrow">بيانات القضية</span>
           <h2 id="caseModalTitle">إضافة قضية جديدة</h2>
-          <p>أدخل بيانات العميل والقضية والخصم.</p>
+          <p>أدخل بيانات الموكل والقضية والخصم.</p>
         </div>
         <button
           id="closeModal"
@@ -280,17 +280,17 @@
 
   <div class="form-grid">
 
-    <!-- العميل المسجل - بحث بالاسم -->
+    <!-- الموكل المسجل - بحث بالاسم -->
     <div class="form-field full-field relative">
       <label for="clientSearch">
-        <span>العميل المسجل <small>(اختياري)</small></span>
+        <span>الموكل المسجل <small>(اختياري)</small></span>
       </label>
 
       <div class="relative">
         <input
           type="text"
           id="clientSearch"
-          placeholder="اكتب اسم العميل للبحث..."
+          placeholder="اكتب اسم الموكل للبحث..."
           autocomplete="off"
         />
 
@@ -310,7 +310,7 @@
       </div>
 
       <small class="field-hint">
-        سيتم تعبئة اسم العميل وهاتفه تلقائياً من بيانات العميل المحدد.
+        سيتم تعبئة اسم الموكل وهاتفه تلقائياً من بيانات الموكل المحدد.
       </small>
     </div>
 
@@ -322,9 +322,9 @@
       إضافة عميل جديد
     </a>
 
-    <!-- اسم العميل -->
+    <!-- اسم الموكل -->
     <label class="form-field">
-      <span>اسم العميل <b>*</b></span>
+      <span>اسم الموكل <b>*</b></span>
       <input
         name="clientName"
         required
@@ -333,9 +333,9 @@
       />
     </label>
 
-    <!-- صفة العميل -->
+    <!-- صفة الموكل -->
     <label class="form-field">
-      <span>صفة العميل <b>*</b></span>
+      <span>صفة الموكل <b>*</b></span>
       <select name="clientRole" required>
         <option value="">اختر الصفة</option>
         <option>مدعي</option>
@@ -349,9 +349,9 @@
       </select>
     </label>
 
-    <!-- هاتف العميل -->
+    <!-- هاتف الموكل -->
     <label class="form-field">
-      <span>هاتف العميل <b>*</b></span>
+      <span>هاتف الموكل <b>*</b></span>
       <input
         type="tel"
         name="clientPhone"
@@ -572,7 +572,7 @@
         </button>
         <a id="openClientFromCase" class="secondary-button" href="clients.html">
           <span class="material-symbols-outlined" aria-hidden="true">person</span>
-          فتح ملف العميل
+          فتح ملف الموكل
         </a>
         <button id="closeCaseDetailsBtn" class="secondary-button" type="button">إغلاق</button>
       </div>

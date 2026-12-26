@@ -44,7 +44,7 @@
         <h1>إدارة الجلسات</h1>
 
         <p>
-          متابعة مواعيد الجلسات وبيانات القضايا والعملاء بسهولة واحترافية.
+          متابعة مواعيد الجلسات وبيانات القضايا والموكلون بسهولة واحترافية.
         </p>
       </div>
 
@@ -116,7 +116,7 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="ابحث برقم القضية أو اسم العميل أو المحكمة..."
+          placeholder="ابحث برقم القضية أو اسم الموكل أو المحكمة..."
           aria-label="البحث عن جلسة"
         />
         <kbd class="search-kbd" aria-hidden="true">⌕</kbd>
@@ -174,8 +174,8 @@
               <th>رقم القضية</th>
               <th>التاريخ</th>
               <th>الوقت</th>
-              <th>اسم العميل</th>
-              <th>صفة العميل</th>
+              <th>اسم الموكل</th>
+              <th>صفة الموكل</th>
               <th>موضوع الدعوى</th>
               <th>المحكمة</th>
               <th>الدائرة</th>
@@ -229,7 +229,7 @@
 
           <h2 id="modalTitle">إضافة جلسة جديدة</h2>
 
-          <p>أدخل بيانات القضية والعميل وموعد الجلسة.</p>
+          <p>أدخل بيانات القضية والموكل وموعد الجلسة.</p>
 
         </div>
 
@@ -293,7 +293,7 @@
             <div id="caseInfoCard" class="case-info-card hidden field-full" aria-live="polite">
               <div class="case-info-header">
                 <span class="material-symbols-outlined">folder_shared</span>
-                <h4>بيانات القضية والعميل</h4>
+                <h4>بيانات القضية والموكل</h4>
               </div>
               <div id="caseInfoBody" class="case-info-body"></div>
             </div>
@@ -411,7 +411,7 @@
 
             <span class="material-symbols-outlined">person</span>
 
-            <h3>بيانات العميل والخصم</h3>
+            <h3>بيانات الموكل والخصم</h3>
 
           </div>
 
@@ -420,13 +420,13 @@
 
             <label class="field">
 
-              <span>اسم العميل <i>*</i></span>
+              <span>اسم الموكل <i>*</i></span>
 
               <input
                 id="clientName"
                 name="clientName"
                 required
-                placeholder="اسم العميل"
+                placeholder="اسم الموكل"
               />
 
             </label>
@@ -434,7 +434,7 @@
 
             <label class="field">
 
-              <span>هاتف العميل</span>
+              <span>هاتف الموكل</span>
 
               <input
                 id="clientPhone"
@@ -448,7 +448,7 @@
 
             <label class="field">
 
-              <span>عنوان العميل</span>
+              <span>عنوان الموكل</span>
 
               <input
                 id="clientAddress"
@@ -462,11 +462,11 @@
 
             <label class="field">
 
-              <span>صفة العميل</span>
+              <span>صفة الموكل</span>
 
               <select id="clientRole" name="clientRole">
 
-                <option value="">اختر صفة العميل</option>
+                <option value="">اختر صفة الموكل</option>
 
                 <option>مدعي</option>
                 <option>مدعى عليه</option>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f7ff" />
     <link rel="icon" href="../pic/Mizan Logo 02.png" />
-    <title>MIZAN | إدارة العملاء</title>
+    <title>MIZAN | إدارة الموكلون</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
@@ -43,8 +43,8 @@
     <main class="page-shell">
       <section class="page-heading">
         <div>
-          <span class="eyebrow">لوحة التحكم / العملاء</span>
-          <h1>إدارة العملاء</h1>
+          <span class="eyebrow">لوحة التحكم / الموكلون</span>
+          <h1>إدارة الموكلون</h1>
           <p>نظّم بيانات عملائك وتابع حالتهم من مكان واحد.</p>
         </div>
         <button id="addClientButton" class="primary-button" type="button">
@@ -55,7 +55,7 @@
         </button>
       </section>
 
-      <section class="stats-grid" aria-label="ملخص العملاء">
+      <section class="stats-grid" aria-label="ملخص الموكلون">
         <article class="stat-card">
           <span
             class="stat-icon blue material-symbols-outlined"
@@ -63,7 +63,7 @@
             >groups</span
           >
           <div>
-            <p>إجمالي العملاء</p>
+            <p>إجمالي الموكلون</p>
             <strong id="totalUsers">0</strong>
           </div>
           <span class="stat-caption">عميل مسجّل</span>
@@ -75,7 +75,7 @@
             >verified_user</span
           >
           <div>
-            <p>العملاء النشطون</p>
+            <p>الموكلون النشطون</p>
             <strong id="activeUsers">0</strong>
           </div>
           <span class="stat-caption">حساب نشط</span>
@@ -88,7 +88,7 @@
             >gavel</span
           >
           <div>
-            <p>عملاء مرتبطون بقضايا</p>
+            <p>موكلون مرتبطون بقضايا</p>
             <strong id="clientsWithCases">0</strong>
           </div>
           <span class="stat-caption">لديهم قضايا</span>
@@ -100,29 +100,29 @@
             >person_add</span
           >
           <div>
-            <p>العملاء المضافون حديثاً</p>
+            <p>الموكلون المضافون حديثاً</p>
             <strong id="newClients">0</strong>
           </div>
           <span class="stat-caption">آخر 30 يوم</span>
         </article>
       </section>
 
-      <section class="insights-grid" aria-label="ملخصات العملاء">
+      <section class="insights-grid" aria-label="ملخصات الموكلون">
         
-        <!-- العملاء المرتبطون بقضايا  -->
+        <!-- الموكلون المرتبطون بقضايا  -->
         <!-- <article class="insight-panel">
           <div class="insight-panel-heading">
             <div>
               <span class="eyebrow">ارتباط القضايا</span>
-              <h2>عملاء مرتبطون بقضايا</h2>
-              <p>العملاء الذين لديهم قضية واحدة أو أكثر مسجلة في النظام.</p>
+              <h2>موكلون مرتبطون بقضايا</h2>
+              <p>الموكلون الذين لديهم قضية واحدة أو أكثر مسجلة في النظام.</p>
             </div>
             <span class="insight-count" id="linkedClientsCount">0</span>
           </div>
           <div class="section-search">
             <label class="section-search-box" for="linkedClientsSearchInput">
               <span class="material-symbols-outlined section-search-icon" aria-hidden="true">search</span>
-              <input id="linkedClientsSearchInput" type="search" placeholder="ابحث في العملاء المرتبطين بالقضايا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
+              <input id="linkedClientsSearchInput" type="search" placeholder="ابحث في الموكلون المرتبطين بالقضايا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
               <button type="button" id="linkedClientsSearchClear" class="section-search-clear" aria-label="مسح البحث" hidden>
                 <span class="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
@@ -131,20 +131,20 @@
           <div id="linkedClientsList" class="insight-list" aria-live="polite"></div>
         </article> -->
 
-        <!-- العملاء المضافون حديثًا -->
+        <!-- الموكلون المضافون حديثًا -->
         <!-- <article class="insight-panel">
           <div class="insight-panel-heading">
             <div>
               <span class="eyebrow">أحدث الإضافات</span>
-              <h2>العملاء المضافون حديثًا</h2>
-              <p>آخر العملاء المسجلين مرتبين حسب تاريخ الإضافة.</p>
+              <h2>الموكلون المضافون حديثًا</h2>
+              <p>آخر الموكلون المسجلين مرتبين حسب تاريخ الإضافة.</p>
             </div>
             <span class="insight-count amber" id="recentClientsCount">0</span>
           </div>
           <div class="section-search">
             <label class="section-search-box" for="recentClientsSearchInput">
               <span class="material-symbols-outlined section-search-icon" aria-hidden="true">search</span>
-              <input id="recentClientsSearchInput" type="search" placeholder="ابحث في العملاء المضافين حديثًا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
+              <input id="recentClientsSearchInput" type="search" placeholder="ابحث في الموكلون المضافين حديثًا بالاسم أو الهاتف أو الرقم..." autocomplete="off" />
               <button type="button" id="recentClientsSearchClear" class="section-search-clear" aria-label="مسح البحث" hidden>
                 <span class="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
@@ -157,7 +157,7 @@
       <section class="directory-panel">
         <div class="directory-heading">
           <div>
-            <h2>قائمة العملاء</h2>
+            <h2>قائمة الموكلون</h2>
             <p>ابحث في البيانات أو استخدم خيارات التصفية.</p>
           </div>
           <span class="live-indicator"><span></span>تحديث مباشر</span>
@@ -197,10 +197,10 @@
                 >badge</span
               >
               <span class="control-label">النوع</span>
-              <select id="clientTypeFilter" aria-label="تصفية حسب نوع العميل">
+              <select id="clientTypeFilter" aria-label="تصفية حسب نوع الموكل">
                 <option value="all">كل الأنواع</option>
-                <option value="individual">عملاء أفراد</option>
-                <option value="company">عملاء شركات</option>
+                <option value="individual">موكلون أفراد</option>
+                <option value="company">موكلون شركات</option>
                 <option value="other">أخرى</option>
               </select>
             </label>
@@ -209,7 +209,7 @@
                 >swap_vert</span
               >
               <span class="control-label">الترتيب</span>
-              <select id="sortFilter" aria-label="ترتيب العملاء">
+              <select id="sortFilter" aria-label="ترتيب الموكلون">
                 <option value="newest">الأحدث إضافة</option>
                 <option value="oldest">الأقدم إضافة</option>
                 <option value="name-asc">الاسم: أ إلى ي</option>
@@ -222,7 +222,7 @@
                 >table_rows</span
               >
               <span class="control-label">العرض</span>
-              <select id="pageSize" aria-label="عدد العملاء في الصفحة">
+              <select id="pageSize" aria-label="عدد الموكلون في الصفحة">
                 <option value="10">10 سجلات</option>
                 <option value="25">25 سجل</option>
                 <option value="50">50 سجل</option>
@@ -251,8 +251,8 @@
           <div class="print-report-brand">
             <div class="print-report-logo">ميزان</div>
             <div>
-              <h2>تقرير العملاء</h2>
-              <p>ملخص بيانات العملاء وفق عوامل التصفية الحالية</p>
+              <h2>تقرير الموكلون</h2>
+              <p>ملخص بيانات الموكلون وفق عوامل التصفية الحالية</p>
             </div>
           </div>
           <div class="print-report-meta">
@@ -264,12 +264,12 @@
               <span>عدد النتائج:</span> <strong id="printResultCount">0</strong>
             </p>
             <p>
-              <span>إجمالي العملاء:</span>
+              <span>إجمالي الموكلون:</span>
               <strong id="printTotalCount">0</strong>
             </p>
             <p class="print-report-meta-wide">
               <span>عوامل التصفية:</span>
-              <strong id="printFilterSummary">كل العملاء</strong>
+              <strong id="printFilterSummary">كل الموكلون</strong>
             </p>
           </div>
         </div>
@@ -278,10 +278,10 @@
           <table>
             <thead>
               <tr>
-                <th scope="col">رقم العميل</th>
-                <th scope="col">اسم العميل</th>
+                <!-- <th scope="col">رقم الموكل</th> -->
+                <th scope="col">اسم الموكل</th>
                 <th scope="col">رقم الهاتف</th>
-                <th scope="col">نوع العميل</th>
+                <th scope="col">نوع الموكل</th>
                 <th scope="col">الوظيفة</th>
                 <th scope="col">عدد القضايا</th>
                 <th scope="col">تاريخ التسجيل</th>
@@ -346,9 +346,9 @@
     >
       <div class="modal-heading">
         <div>
-          <span class="eyebrow">بيانات العميل</span>
+          <span class="eyebrow">بيانات الموكل</span>
           <h2 id="memberModalTitle">إضافة عميل جديد</h2>
-          <p>أدخل البيانات الأساسية لإضافته إلى قائمة العملاء.</p>
+          <p>أدخل البيانات الأساسية لإضافته إلى قائمة الموكلون.</p>
         </div>
         <button
           id="closeClientModal"
@@ -376,7 +376,7 @@
             />
           </label>
           <label class="form-field">
-            <span>نوع العميل <b>*</b></span>
+            <span>نوع الموكل <b>*</b></span>
             <select id="clientType" name="clientType" required>
               <option value="individual">عميل فرد</option>
               <option value="company">عميل شركة</option>
@@ -462,12 +462,12 @@
         </div>
 
         <label class="form-field image-field">
-          <span>صورة العميل <small>اختياري · حتى 2 ميجابايت</small></span>
+          <span>صورة الموكل <small>اختياري · حتى 2 ميجابايت</small></span>
           <div class="image-picker">
             <img
               id="imagePreview"
               src="../pic/images.png"
-              alt="معاينة صورة العميل"
+              alt="معاينة صورة الموكل"
             />
             <input
               id="image"
@@ -485,7 +485,7 @@
             name="notes"
             rows="3"
             maxlength="500"
-            placeholder="ملاحظات إضافية عن العميل"
+            placeholder="ملاحظات إضافية عن الموكل"
             style="
               width: 100%;
               min-height: 90px;
@@ -501,12 +501,12 @@
 
         <label id="activeField" class="active-field hidden">
           <input id="clientActive" type="checkbox" checked />
-          <span>العميل نشط</span>
+          <span>الموكل نشط</span>
         </label>
 
         <div class="modal-actions">
           <button id="memberSubmitBtn" class="primary-button" type="submit">
-            حفظ العميل
+            حفظ الموكل
           </button>
           <button id="cancelClientModal" class="secondary-button" type="button">
             إلغاء
@@ -530,9 +530,9 @@
     >
       <div class="modal-heading">
         <div>
-          <span class="eyebrow">ملف العميل</span>
-          <h2 id="clientDetailsTitle">تفاصيل العميل</h2>
-          <p>عرض كامل لبيانات العميل والقضايا المرتبطة.</p>
+          <span class="eyebrow">ملف الموكل</span>
+          <h2 id="clientDetailsTitle">تفاصيل الموكل</h2>
+          <p>عرض كامل لبيانات الموكل والقضايا المرتبطة.</p>
         </div>
         <button
           id="closeClientDetails"

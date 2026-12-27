@@ -387,7 +387,6 @@ document.addEventListener("DOMContentLoaded", () => {
           ? "أخرى"
           : "فرد";
     const rows = [
-      detailCard("رقم الموكل", escapeHTML(String(member.id || "-"))),
       detailCard("الاسم الكامل", escapeHTML(member.name || "-")),
       detailCard("نوع الموكل", escapeHTML(typeLabel)),
       detailCard("رقم الهاتف", escapeHTML(member.mobile || "-")),

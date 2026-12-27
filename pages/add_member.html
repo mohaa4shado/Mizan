@@ -1,324 +1,516 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="../style/add_member.css" />
-    <link rel="stylesheet" href="../style/modal-system.css" />
-    <link rel="icon" href="../pic/Mizan Logo 02.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f2f7ff" />
-    <title>المستخدمين | MIZAN</title>
+    <meta name="theme-color" content="#f5f7fc" />
+    <title>إدارة المستخدمين | MIZAN</title>
+    <link rel="icon" href="../pic/Mizan Logo 02.png" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <!-- Google Font -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
       rel="stylesheet"
     />
+
+    <link rel="stylesheet" href="../style/modal-system.css" />
+    <link rel="stylesheet" href="../style/number-format.css" />
+    <link rel="stylesheet" href="../style/add_member.css" />
+
     <script src="../script/unified-navbar.js"></script>
     <script src="../script/mizan-data.js"></script>
-    <link rel="stylesheet" href="../style/number-format.css" />
     <script src="../script/number-utils.js"></script>
   </head>
+  <body>
+    <main class="um-page" id="usersPage">
+      <!-- Page Header -->
+      <section class="um-page-header">
+        <div class="um-page-header__content">
+          <nav class="um-breadcrumb" aria-label="مسار التنقل">
+            <a href="../index.html" class="um-breadcrumb__link">لوحة التحكم</a>
+            <span class="um-breadcrumb__sep" aria-hidden="true">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </span>
+            <span class="um-breadcrumb__current" aria-current="page">المستخدمين</span>
+          </nav>
 
-  <body class="min-h-screen px-4 pb-10">
-    <!-- TopAppBar -->
-    <header
-      class="fixed top-0 left-0 z-40 flex h-20 items-center justify-between border-b border-sky-100/70 bg-white/90 px-4 shadow-sm shadow-sky-900/5 backdrop-blur-xl right-0 md:px-8"
-    >
-      <a class="brand-link" href="../index.html" aria-label="ميزان - الصفحة الرئيسية">
-        <img src="../pic/Mizan Logo 02.png" alt="" />
-        <span>ميزان</span>
-      </a>
+          <div class="um-page-header__text">
+            <h1 class="um-page-title">إدارة المستخدمين</h1>
+            <p class="um-page-subtitle">
+              نظم بيانات مستخدمي النظام وتابع صلاحياتهم وحالتهم من مكان واحد.
+            </p>
+          </div>
+        </div>
 
-      <div class="flex items-center gap-3">
-        <a
-          href="../index.html"
-          class="home-link"
-          title="الصفحة الرئيسية"
-          aria-label="العودة إلى الصفحة الرئيسية"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">home</span>
-        </a>
-      </div>
-    </header>
+        <div class="um-page-header__actions">
+          <button type="button" class="um-btn um-btn--primary" id="btnOpenAddUser">
+            <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+            <span>إضافة مستخدم</span>
+          </button>
+        </div>
+      </section>
 
-    <!-- Notifications Overlay + Popup (same as index) -->
-    <div
-      id="overlay"
-      class="fixed inset-0 z-50 hidden opacity-0 transition-opacity bg-black/20 backdrop-blur-sm mizan-overlay"
-      aria-hidden="true"
-    ></div>
+      <!-- Stats Cards -->
+      <section class="um-stats" aria-label="إحصائيات المستخدمين">
+        <article class="um-stat-card">
+          <div class="um-stat-card__icon um-stat-card__icon--blue">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+          </div>
+          <div class="um-stat-card__body">
+            <p class="um-stat-card__label">إجمالي المستخدمين</p>
+            <div class="um-stat-card__value-row">
+              <strong class="um-stat-card__value" id="statTotalUsers">0</strong>
+              <span class="um-stat-card__meta">مستخدم مسجل</span>
+            </div>
+          </div>
+        </article>
 
-    <div
-      id="modal"
-      class="fixed inset-0 z-[60] hidden opacity-0 scale-95 transition-all duration-300 flex items-start justify-center pt-24"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-    >
-      <div
-        class="w-full max-w-md bg-white/90 backdrop-blur-xl rounded-2xl shadow-xl border border-sky-100/60 overflow-hidden mizan-modal mizan-modal--sm"
-      >
-        <div
-          class="modal-head flex items-center justify-between p-5 border-b border-sky-100/60"
-        >
-          <h3 id="modalTitle" class="text-lg font-bold text-on-background">
-            الإشعارات
-          </h3>
-          <button
-            type="button"
-            id="closeModalBtn"
-            class="p-2 rounded-full hover:bg-sky-50 text-slate-600"
-            aria-label="إغلاق"
-          >
-            <span class="material-symbols-outlined">close</span>
+        <article class="um-stat-card">
+          <div class="um-stat-card__icon um-stat-card__icon--green">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="um-stat-card__body">
+            <p class="um-stat-card__label">المشرفون والمدراء</p>
+            <div class="um-stat-card__value-row">
+              <strong class="um-stat-card__value" id="statAdminsManagers">0</strong>
+              <span class="um-stat-card__meta um-stat-card__meta--muted">ضمن الفريق</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="um-stat-card">
+          <div class="um-stat-card__icon um-stat-card__icon--cyan">
+            <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+          </div>
+          <div class="um-stat-card__body">
+            <p class="um-stat-card__label">المستخدمون المضافون حديثاً</p>
+            <div class="um-stat-card__value-row">
+              <strong class="um-stat-card__value" id="statNewUsers">0</strong>
+              <span class="um-stat-card__meta um-stat-card__meta--muted">آخر 30 يوم</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Users Table Panel -->
+      <section class="um-panel" aria-label="قائمة المستخدمين">
+        <div class="um-panel__header">
+          <div class="um-panel__header-text">
+            <div class="um-panel__title-row">
+              <span class="um-panel__title-icon" aria-hidden="true">
+                <span class="material-symbols-outlined">group</span>
+              </span>
+              <div>
+                <h2 class="um-panel__title">قائمة المستخدمين</h2>
+                <p class="um-panel__subtitle">ابحث في البيانات أو استخدم خيارات التصفية.</p>
+              </div>
+            </div>
+          </div>
+          <div class="um-panel__header-side">
+            <span class="um-live-indicator">
+              <span class="um-live-indicator__dot" aria-hidden="true"></span>
+              <span>تحديث مباشر</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Toolbar / Filters -->
+        <div class="um-toolbar">
+          <div class="um-toolbar__filters">
+            <label class="um-filter">
+              <span class="um-filter__label">حالة الحساب</span>
+              <div class="um-select-wrap">
+                <select id="filterStatus" class="um-select">
+                  <option value="all">كل الحالات</option>
+                  <option value="active">نشط</option>
+                  <option value="inactive">غير نشط</option>
+                </select>
+                <span class="material-symbols-outlined um-select-caret" aria-hidden="true">expand_more</span>
+              </div>
+            </label>
+
+            <label class="um-filter">
+              <span class="um-filter__label">نوع المستخدم</span>
+              <div class="um-select-wrap">
+                <select id="filterUserType" class="um-select">
+                  <option value="all">كل الأنواع</option>
+                  <option value="مدير">مدير</option>
+                  <option value="مشرف">مشرف</option>
+                  <option value="مستخدم عادي">مستخدم عادي</option>
+                </select>
+                <span class="material-symbols-outlined um-select-caret" aria-hidden="true">expand_more</span>
+              </div>
+            </label>
+
+            <label class="um-filter">
+              <span class="um-filter__label">الترتيب</span>
+              <div class="um-select-wrap">
+                <select id="filterSort" class="um-select">
+                  <option value="newest">الأحدث إضافة</option>
+                  <option value="oldest">الأقدم إضافة</option>
+                  <option value="name_asc">الاسم تصاعدياً</option>
+                  <option value="name_desc">الاسم تنازلياً</option>
+                </select>
+                <span class="material-symbols-outlined um-select-caret" aria-hidden="true">expand_more</span>
+              </div>
+            </label>
+
+            <label class="um-filter">
+              <span class="um-filter__label">عدد السجلات</span>
+              <div class="um-select-wrap">
+                <select id="filterPageSize" class="um-select">
+                  <option value="10" selected>10 سجلات</option>
+                  <option value="25">25 سجلاً</option>
+                  <option value="50">50 سجلاً</option>
+                  <option value="all">جميع السجلات</option>
+                </select>
+                <span class="material-symbols-outlined um-select-caret" aria-hidden="true">expand_more</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="um-toolbar__actions">
+            <button type="button" class="um-btn um-btn--outline" id="btnPrintUsers" title="طباعة التقرير">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+              <span>طباعة التقرير</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Row -->
+        <div class="um-search-row">
+          <div class="um-search">
+            <span class="material-symbols-outlined um-search__icon" aria-hidden="true">search</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="um-search__input"
+              placeholder="ابحث بالاسم أو الهاتف أو الرقم القومي"
+              autocomplete="off"
+            />
+            <span class="um-search__kbd" aria-hidden="true">Ctrl K</span>
+          </div>
+
+          <label class="um-search-scope">
+            <span class="um-search-scope__label">معيار البحث</span>
+            <div class="um-select-wrap um-select-wrap--scope">
+              <select id="searchScope" class="um-select um-select--scope">
+                <option value="all">الكل</option>
+                <option value="name">الاسم</option>
+                <option value="username">اسم الحساب</option>
+                <option value="phone">الهاتف</option>
+                <option value="nationalId">الرقم القومي</option>
+                <option value="jobTitle">المسمى الوظيفي</option>
+              </select>
+              <span class="material-symbols-outlined um-select-caret" aria-hidden="true">expand_more</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Table -->
+        <div class="um-table-wrap" id="usersTableWrap">
+          <table class="um-table">
+            <thead>
+              <tr>
+                <th class="um-th um-th--user">اسم المستخدم</th>
+                <th class="um-th">اسم الحساب</th>
+                <th class="um-th">المسمى الوظيفي</th>
+                <th class="um-th um-th--center">عدد الصلاحيات</th>
+                <th class="um-th">تاريخ التسجيل</th>
+                <th class="um-th">الحالة</th>
+                <th class="um-th um-th--actions">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Rows rendered by JS -->
+            </tbody>
+          </table>
+
+          <div class="um-empty" id="emptyState" hidden>
+            <div class="um-empty__icon">
+              <span class="material-symbols-outlined" aria-hidden="true">person_search</span>
+            </div>
+            <h3 class="um-empty__title">لا توجد نتائج مطابقة</h3>
+            <p class="um-empty__text">لم يتم العثور على مستخدمين يطابقون البحث أو خيارات التصفية الحالية.</p>
+            <button type="button" class="um-btn um-btn--soft" id="btnResetFilters">إعادة ضبط الفلاتر</button>
+          </div>
+        </div>
+
+        <!-- Footer / Pagination -->
+        <div class="um-panel__footer">
+          <p class="um-panel__count" id="usersCountInfo">عرض 0–0 من 0 مستخدم</p>
+          <div class="um-pagination" id="paginationControls" aria-label="التنقل بين الصفحات">
+            <button type="button" class="um-page-btn um-page-btn--nav" id="pagePrev" aria-label="الصفحة السابقة">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            <div class="um-page-numbers" id="pageNumbers"></div>
+            <button type="button" class="um-page-btn um-page-btn--nav" id="pageNext" aria-label="الصفحة التالية">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Add/Edit User Modal -->
+    <div class="um-modal-overlay" id="userModalOverlay" aria-hidden="true">
+      <div class="um-modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+        <div class="um-modal__header">
+          <div class="um-modal__header-right">
+            <div class="um-modal__icon">
+              <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+            </div>
+            <div class="um-modal__heading">
+              <h2 class="um-modal__title" id="userModalTitle">إضافة مستخدم جديد</h2>
+              <p class="um-modal__subtitle" id="userModalSubtitle">أدخل بيانات المستخدم الجديد في الحقول التالية.</p>
+            </div>
+          </div>
+          <button type="button" class="um-modal__close" id="btnCloseModal" aria-label="إغلاق">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <div id="modalContent" class="notification-content p-5 text-sm text-on-background">
-          <!-- content injected by notifications.js -->
-        </div>
-      </div>
-    </div>
+        <div class="um-modal__body" id="userModalBody">
+          <form id="userForm" class="um-form" novalidate autocomplete="off">
+            <input type="hidden" id="userId" />
 
-    <main class="page-shell mx-auto w-full max-w-5xl">
-      <!-- ================= Skeleton Loader ================= -->
-      <div id="skeletonLoader" class="space-y-8">
-        <!-- Header -->
-        <div class="text-center space-y-4">
-          <div class="skeleton h-10 w-72 rounded-xl mx-auto"></div>
-          <div class="skeleton h-4 w-80 rounded mx-auto"></div>
-        </div>
-
-        <!-- Card -->
-        <div class="bg-white rounded-[35px] p-5 md:p-10 shadow-sm">
-          <!-- Inputs -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-            <div class="space-y-3">
-              <div class="skeleton h-4 w-24 rounded"></div>
-              <div class="skeleton h-14 rounded-2xl"></div>
-            </div>
-
-            <div class="space-y-3">
-              <div class="skeleton h-4 w-24 rounded"></div>
-              <div class="skeleton h-14 rounded-2xl"></div>
-            </div>
-          </div>
-
-          <!-- Password -->
-          <div class="space-y-3 mb-8">
-            <div class="skeleton h-4 w-32 rounded"></div>
-            <div class="skeleton h-14 rounded-2xl"></div>
-          </div>
-
-          <!-- Permissions -->
-          <div class="space-y-5">
-            <div class="skeleton h-5 w-32 rounded"></div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="skeleton h-16 rounded-2xl"></div>
-              <div class="skeleton h-16 rounded-2xl"></div>
-              <div class="skeleton h-16 rounded-2xl"></div>
-              <div class="skeleton h-16 rounded-2xl"></div>
-              <div class="skeleton h-16 rounded-2xl"></div>
-              <div class="skeleton h-16 rounded-2xl"></div>
-            </div>
-          </div>
-
-          <!-- Buttons -->
-          <div class="flex justify-center gap-4 mt-10">
-            <div class="skeleton h-14 w-40 rounded-full"></div>
-            <div class="skeleton h-14 w-40 rounded-full"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================= Real Content ================= -->
-      <div id="realContent" class="hidden">
-        <!-- Header -->
-        <div class="text-center mb-8">
-          <h1 class="text-3xl md:text-5xl mt-10 font-extrabold text-slate-800 mb-2">
-            إضافة مستخدم جديد
-          </h1>
-
-          <p class="text-slate-500 text-sm md:text-base">
-            قم بتعبئة البيانات لإنشاء حساب مستخدم جديد
-          </p>
-        </div>
-
-        <!-- Card -->
-        <div
-          class="bg-white rounded-[35px] shadow-sm p-5 md:p-10 border border-slate-100"
-        >
-          <!-- Form -->
-          <form id="memberForm" class="space-y-8" novalidate>
-            <!-- Inputs -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Full Name -->
-              <div>
-                <label for="fullName" class="block text-slate-700 font-bold mb-3 text-sm">
-                  الاسم الكامل
+            <div class="um-form__section">
+              <div class="um-form__grid">
+                <!-- Full name -->
+                <label class="um-field">
+                  <span class="um-field__label">الاسم الكامل <span class="um-field__req">*</span></span>
+                  <div class="um-input-wrap">
+                    <span class="material-symbols-outlined um-input-icon" aria-hidden="true">person</span>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="um-input"
+                      placeholder="أدخل الاسم الكامل"
+                      required
+                    />
+                  </div>
+                  <span class="um-field__error" id="errFullName" aria-live="polite"></span>
                 </label>
 
-                <div
-                  class="flex items-center bg-slate-100 rounded-2xl px-4 h-14"
-                >
-                  <span class="material-symbols-outlined text-sky-600" aria-hidden="true">person</span>
-
-                  <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    placeholder="ادخل الاسم الكامل"
-                    class="w-full bg-transparent outline-none px-3 text-sm"
-                    autocomplete="name"
-                    required
-                  />
-                </div>
+                <!-- Username -->
+                <label class="um-field">
+                  <span class="um-field__label">اسم المستخدم <span class="um-field__req">*</span></span>
+                  <div class="um-input-wrap">
+                    <span class="material-symbols-outlined um-input-icon" aria-hidden="true">alternate_email</span>
+                    <input
+                      type="text"
+                      id="username"
+                      name="username"
+                      class="um-input"
+                      placeholder="اختر اسم مستخدم"
+                      required
+                      dir="ltr"
+                    />
+                  </div>
+                  <span class="um-field__error" id="errUsername" aria-live="polite"></span>
+                </label>
               </div>
 
-              <div>
-                <label for="username" class="block text-slate-700 font-bold mb-3 text-sm">
-                  اسم المستخدم
-                </label>
-                <div class="flex items-center bg-slate-100 rounded-2xl px-4 h-14">
-                  <span class="material-symbols-outlined text-sky-600" aria-hidden="true">alternate_email</span>
-                  <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="اختر اسم مستخدم"
-                    class="w-full bg-transparent outline-none px-3 text-sm"
-                    autocomplete="username"
-                    required
-                  />
+              <!-- Job title -->
+              <div class="um-field um-field--full">
+                <span class="um-field__label">المسمى الوظيفي <span class="um-field__req">*</span></span>
+                <div class="um-job-picker" id="jobPicker">
+                  <div class="um-input-wrap um-input-wrap--select">
+                    <span class="material-symbols-outlined um-input-icon" aria-hidden="true">work</span>
+                    <input
+                      type="text"
+                      id="jobTitleInput"
+                      class="um-input um-input--job"
+                      placeholder="ابحث عن المسمى الوظيفي"
+                      autocomplete="off"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="jobDropdown"
+                    />
+                    <span class="material-symbols-outlined um-input-caret" aria-hidden="true">expand_more</span>
+                  </div>
+                  <input type="hidden" id="jobTitleValue" name="jobTitle" />
+                  <div class="um-job-dropdown" id="jobDropdown" role="listbox" aria-label="المسمى الوظيفي">
+                    <!-- options rendered by JS -->
+                  </div>
                 </div>
-              </div>
-
-              <div class="md:col-span-2">
-                <label for="jobPositionSearch" class="block text-slate-700 font-bold mb-3 text-sm">
-                  المسمى الوظيفي
-                </label>
-                <div class="flex items-center bg-slate-100 rounded-2xl px-4 h-14 gap-2">
-                  <span class="material-symbols-outlined text-sky-600" aria-hidden="true">work</span>
-                  <input
-                    type="search"
-                    id="jobPositionSearch"
-                    placeholder="ابحث عن المسمى الوظيفي..."
-                    class="w-full bg-transparent outline-none px-1 text-sm"
-                    aria-label="بحث المسمى الوظيفي"
-                    autocomplete="off"
-                  />
-                </div>
-                <select
-                  id="jobPosition"
-                  name="jobPosition"
-                  class="mt-3 w-full h-14 bg-slate-100 rounded-2xl px-4 text-sm outline-none border-0"
-                  required
-                ></select>
-                <p class="mt-2 text-xs text-slate-500">اختر المسمى الوظيفي من القائمة المركزية.</p>
+                <p class="um-field__hint">اختر المسمى الوظيفي من القائمة المقترحة.</p>
+                <span class="um-field__error" id="errJobTitle" aria-live="polite"></span>
               </div>
 
               <!-- Password -->
-              <div class="md:col-span-2">
-              <label class="block text-slate-700 font-bold mb-3 text-sm">
-                كلمة المرور
-              </label>
-
-              <div class="flex items-center bg-slate-100 rounded-2xl px-4 h-14">
-                <button
-                  title="password"
-                  type="button"
-                  id="togglePassword"
-                  class="text-slate-500"
-                  aria-label="إظهار كلمة المرور"
-                  aria-pressed="false"
-                >
-                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
-                </button>
-
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  placeholder="********"
-                  class="w-full bg-transparent outline-none px-3 text-sm"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required
-                />
-
-                <span class="material-symbols-outlined text-sky-600" aria-hidden="true">lock</span>
+              <div class="um-field um-field--full">
+                <span class="um-field__label">كلمة المرور <span class="um-field__req" id="passwordReq">*</span></span>
+                <div class="um-input-wrap">
+                  <span class="material-symbols-outlined um-input-icon" aria-hidden="true">lock</span>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="um-input"
+                    placeholder="••••••"
+                    autocomplete="new-password"
+                    minlength="6"
+                  />
+                  <button type="button" class="um-password-toggle" id="togglePassword" aria-label="إظهار كلمة المرور" aria-pressed="false">
+                    <span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
+                  </button>
+                </div>
+                <p class="um-field__hint" id="passwordHint">يجب ألا تقل كلمة المرور عن 6 أحرف.</p>
+                <span class="um-field__error" id="errPassword" aria-live="polite"></span>
               </div>
-              <p class="mt-2 text-xs text-slate-500">يجب ألا تقل كلمة المرور عن 8 أحرف.</p>
+
+              <!-- Extra fields (phone / nationalId) kept for search/filter compatibility, visually compact -->
+              <div class="um-form__grid um-form__grid--meta">
+                <label class="um-field">
+                  <span class="um-field__label">رقم الهاتف <span class="um-field__optional">(اختياري)</span></span>
+                  <div class="um-input-wrap">
+                    <span class="material-symbols-outlined um-input-icon" aria-hidden="true">phone</span>
+                    <input type="tel" id="phone" name="phone" class="um-input" placeholder="01xxxxxxxxx" dir="ltr" />
+                  </div>
+                </label>
+                <label class="um-field">
+                  <span class="um-field__label">الرقم القومي <span class="um-field__optional">(اختياري)</span></span>
+                  <div class="um-input-wrap">
+                    <span class="material-symbols-outlined um-input-icon" aria-hidden="true">badge</span>
+                    <input type="text" id="nationalId" name="nationalId" class="um-input" placeholder="الرقم القومي" dir="ltr" />
+                  </div>
+                </label>
+              </div>
+
+              <!-- Status (for edit) -->
+              <div class="um-field um-field--full" id="statusFieldWrap">
+                <span class="um-field__label">حالة الحساب</span>
+                <div class="um-status-toggle">
+                  <label class="um-radio-pill">
+                    <input type="radio" name="userStatus" value="active" checked />
+                    <span class="um-radio-pill__ui"><span class="um-radio-pill__dot um-radio-pill__dot--green"></span>نشط</span>
+                  </label>
+                  <label class="um-radio-pill">
+                    <input type="radio" name="userStatus" value="inactive" />
+                    <span class="um-radio-pill__ui"><span class="um-radio-pill__dot um-radio-pill__dot--gray"></span>غير نشط</span>
+                  </label>
+                </div>
+              </div>
             </div>
-            </div>
+
+            <div class="um-form__divider"></div>
 
             <!-- Permissions -->
-            <div>
-              <div
-                class="flex items-center gap-3 mb-6 border-b border-sky-100 pb-3"
-              >
-                <div class="flex-1 border-b border-sky-200"></div>
-
-                <div class="flex-1 border-b border-sky-200"></div>
-
-                <h2 id="permissionsHeading" class="font-extrabold text-slate-700">الصلاحيات</h2>
-              </div>
-              <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p id="permissionsCount" class="text-sm text-slate-500" aria-live="polite">تم اختيار 0 من 18 صلاحية</p>
-                <div class="flex gap-2">
-                  <button id="selectAllPermissions" class="secondary-action" type="button">تحديد الكل</button>
-                  <button id="clearPermissions" class="secondary-action" type="button">إلغاء التحديد</button>
+            <div class="um-perms">
+              <div class="um-perms__header">
+                <div class="um-perms__title-wrap">
+                  <span class="material-symbols-outlined um-perms__title-icon" aria-hidden="true">admin_panel_settings</span>
+                  <div>
+                    <h3 class="um-perms__title">الصلاحيات</h3>
+                    <p class="um-perms__count"><span id="permissionsCountNum">0</span> صلاحية محددة</p>
+                  </div>
+                </div>
+                <div class="um-perms__actions">
+                  <button type="button" class="um-link-btn" id="btnSelectAllPerms">
+                    <span class="material-symbols-outlined" aria-hidden="true">done_all</span>
+                    <span>تحديد الكل</span>
+                  </button>
+                  <span class="um-perms__actions-sep" aria-hidden="true"></span>
+                  <button type="button" class="um-link-btn um-link-btn--muted" id="btnClearPerms">
+                    <span class="material-symbols-outlined" aria-hidden="true">remove_done</span>
+                    <span>إلغاء التحديد</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- Permissions Grid -->
-              <div
-                id="permissionsContainer"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-                aria-labelledby="permissionsHeading"
-              ></div>
-            </div>
-
-            <p id="formMessage" class="form-message hidden" role="status" aria-live="polite"></p>
-
-            <!-- Buttons -->
-            <div
-              class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-5"
-            >
-              <a
-                href="../index.html"
-                class="flex h-14 w-full items-center justify-center rounded-full bg-sky-100 font-bold text-slate-700 duration-300 hover:scale-105 sm:w-48"
-              >إلغاء والعودة</a>
-              <button
-                type="submit"
-                class="w-full sm:w-48 h-14 rounded-full bg-sky-500 text-white font-bold shadow-lg shadow-sky-200 hover:bg-sky-600 hover:scale-105 duration-300"
-              >
-                حفظ البيانات
-              </button>
+              <div class="um-perms__grid" id="permissionsGrid">
+                <!-- Permission cards rendered by JS -->
+              </div>
+              <span class="um-field__error" id="errPermissions" aria-live="polite"></span>
             </div>
           </form>
         </div>
-        <!-- Footer -->
-        <div class="text-center mt-6 text-slate-400 text-sm">
-          <span class="material-symbols-outlined align-middle" aria-hidden="true">shield_lock</span>
 
-          يتم تشفير جميع كلمات المرور بشكل آمن
+        <div class="um-modal__footer">
+          <button type="submit" form="userForm" class="um-btn um-btn--save" id="btnSaveUser">
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
+            <span id="btnSaveUserLabel">حفظ البيانات</span>
+          </button>
+          <button type="button" class="um-btn um-btn--cancel" id="btnCancelModal">
+            <span>إلغاء والعودة</span>
+          </button>
         </div>
       </div>
-      </main>
     </div>
 
+    <!-- View User Modal -->
+    <div class="um-modal-overlay" id="viewModalOverlay" aria-hidden="true">
+      <div class="um-modal um-modal--sm" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+        <div class="um-modal__header">
+          <div class="um-modal__header-right">
+            <div class="um-modal__icon um-modal__icon--soft">
+              <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+            </div>
+            <div class="um-modal__heading">
+              <h2 class="um-modal__title" id="viewModalTitle">تفاصيل المستخدم</h2>
+              <p class="um-modal__subtitle">عرض بيانات المستخدم والصلاحيات الممنوحة.</p>
+            </div>
+          </div>
+          <button type="button" class="um-modal__close" id="btnCloseViewModal" aria-label="إغلاق">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="um-modal__body um-modal__body--view" id="viewModalBody">
+          <!-- Filled by JS -->
+        </div>
+        <div class="um-modal__footer um-modal__footer--view">
+          <button type="button" class="um-btn um-btn--primary" id="btnEditFromView">
+            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+            <span>تعديل البيانات</span>
+          </button>
+          <button type="button" class="um-btn um-btn--cancel" id="btnCloseViewModal2">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="um-modal-overlay" id="deleteModalOverlay" aria-hidden="true">
+      <div class="um-modal um-modal--xs" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="um-modal__header um-modal__header--danger">
+          <div class="um-modal__header-right">
+            <div class="um-modal__icon um-modal__icon--danger">
+              <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+            </div>
+            <div class="um-modal__heading">
+              <h2 class="um-modal__title" id="deleteModalTitle">حذف المستخدم</h2>
+              <p class="um-modal__subtitle">هذا الإجراء لا يمكن التراجع عنه.</p>
+            </div>
+          </div>
+          <button type="button" class="um-modal__close" id="btnCloseDeleteModal" aria-label="إغلاق">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="um-modal__body um-modal__body--confirm">
+          <p class="um-confirm-text">هل أنت متأكد من حذف المستخدم <strong id="deleteUserName"></strong>؟</p>
+          <p class="um-confirm-note">سيتم إزالة بيانات المستخدم وصلاحياته من النظام.</p>
+        </div>
+        <div class="um-modal__footer">
+          <button type="button" class="um-btn um-btn--danger" id="btnConfirmDelete">
+            <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+            <span>تأكيد الحذف</span>
+          </button>
+          <button type="button" class="um-btn um-btn--cancel" id="btnCancelDelete">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="um-toast" id="umToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Print Area -->
+    <div id="printArea" class="um-print-area" aria-hidden="true"></div>
+
     <script src="../script/add_member.js"></script>
-    <script src="../script/notifications.js"></script>
   </body>
 </html>

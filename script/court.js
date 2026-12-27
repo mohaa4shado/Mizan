@@ -61,7 +61,7 @@ const seeds = [
     circuit: "جنايات أول",
     subject: "موضوع شرعي",
     lawyer: "أكرم حسني",
-    status: "تحتاج متابعة",
+    status: "قضايا جديدة",
     opponentName: "",
     opponentPhone: "",
     notes: "",
@@ -238,7 +238,7 @@ function normalizeCase(item, index = 0) {
     circuit: String(safeItem.circuit || ""),
     subject: String(safeItem.subject || ""),
     lawyer: String(safeItem.lawyer || ""),
-    status: ["قيد المتابعة", "تحتاج متابعة", "مكتملة"].includes(safeItem.status)
+    status: ["قيد المتابعة", "قضايا جديدة", "مكتملة"].includes(safeItem.status)
       ? safeItem.status
       : "قيد المتابعة",
     opponentName: String(safeItem.opponentName || ""),
@@ -479,7 +479,7 @@ function populateClientFilter() {
   );
   const selected = activeClientFilterId || clientFilter.value || "all";
 
-  clientFilter.innerHTML = '<option value="all">كل العملاء</option>';
+  clientFilter.innerHTML = '<option value="all">كل الموكلين</option>';
 
   clients.forEach((client) => {
     const option = document.createElement("option");
@@ -664,7 +664,7 @@ function detailSection(icon, title, content) {
 
 function statusNote(status) {
   if (status === "مكتملة") return "تم إنهاء القضية وإغلاق ملفها.";
-  if (status === "تحتاج متابعة") return "تتطلب هذه القضية إجراءً أو متابعة عاجلة.";
+  if (status === "قضايا جديدة") return "تتطلب هذه القضية إجراءً أو متابعة عاجلة.";
   return "القضية قيد المتابعة والعمل جارٍ عليها.";
 }
 
@@ -762,7 +762,7 @@ function closeCaseDetails(restoreFocus = true) {
 
 function statusClass(status) {
   if (status === "مكتملة") return "completed";
-  if (status === "تحتاج متابعة") return "warning";
+  if (status === "قضايا جديدة") return "warning";
   return "following";
 }
 
@@ -968,7 +968,7 @@ function renderCards(items) {
 function renderStatistics() {
   const total = cases.length;
   const active = cases.filter((item) => item.status === "قيد المتابعة").length;
-  const pending = cases.filter((item) => item.status === "تحتاج متابعة").length;
+  const pending = cases.filter((item) => item.status === "قضايا جديدة").length;
   const completed = cases.filter((item) => item.status === "مكتملة").length;
 
   const values = {

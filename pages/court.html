@@ -53,7 +53,7 @@
           </button>
         </div>
       </section>
-
+<!-- إجمالي القضايا -->
       <section class="stats-grid" aria-label="ملخص القضايا">
         <article class="stat-card">
           <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">folder_open</span>
@@ -63,6 +63,18 @@
           </div>
           <span class="stat-caption">ملف قضية</span>
         </article>
+
+        <!-- قضايا جديدة -->
+          <article class="stat-card">
+          <span class="stat-icon amber material-symbols-outlined" aria-hidden="true">report_problem</span>
+          <div class="stat-copy">
+            <p>قضايا جديدة  </p>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <span class="stat-caption">قضايا مضافة حديثا </span>
+        </article>
+
+        <!-- قيد المتابعة -->
         <article class="stat-card">
           <span class="stat-icon blue material-symbols-outlined" aria-hidden="true">pending_actions</span>
           <div class="stat-copy">
@@ -71,14 +83,8 @@
           </div>
           <span class="stat-caption">قضايا نشطة</span>
         </article>
-        <article class="stat-card">
-          <span class="stat-icon amber material-symbols-outlined" aria-hidden="true">report_problem</span>
-          <div class="stat-copy">
-            <p>تحتاج متابعة</p>
-            <strong id="pendingCount">0</strong>
-          </div>
-          <span class="stat-caption">تحتاج إجراء</span>
-        </article>
+
+        <!-- قضايا مكتملة -->
         <article class="stat-card">
           <span class="stat-icon green material-symbols-outlined" aria-hidden="true">task_alt</span>
           <div class="stat-copy">
@@ -87,14 +93,15 @@
           </div>
           <span class="stat-caption">تم الانتهاء منها</span>
         </article>
-        <article class="stat-card">
+
+        <!-- <article class="stat-card">
           <span class="stat-icon violet material-symbols-outlined" aria-hidden="true">stacked_bar_chart</span>
           <div class="stat-copy">
             <p>إجمالي الجاري</p>
             <strong id="followingCount">0</strong>
           </div>
           <span class="stat-caption">غير مكتملة</span>
-        </article>
+        </article> -->
       </section>
 
       <section class="directory-panel">
@@ -125,7 +132,7 @@
               <select id="statusFilter" aria-label="تصفية حسب الحالة">
                 <option value="all">كل الحالات</option>
                 <option value="قيد المتابعة">قيد المتابعة</option>
-                <option value="تحتاج متابعة">تحتاج متابعة</option>
+                <option value="قضايا جديدة">قضايا جديدة</option>
                 <option value="مكتملة">مكتملة</option>
               </select>
             </label>
@@ -299,7 +306,7 @@
 
         <!-- القائمة الأصلية للحفاظ على توافق المشروع -->
         <select name="clientId" id="clientId" hidden>
-          <option value="">اختر عميلاً مسجلاً (اختياري)</option>
+          <option value="">اختر موكلاً مسجلاً (اختياري)</option>
         </select>
 
         <!-- نتائج البحث -->
@@ -314,12 +321,12 @@
       </small>
     </div>
 
-    <!-- إضافة عميل جديد -->
+    <!-- إضافة موكل جديد -->
     <a href="clients.html" class="secondary-button add-client-link">
       <span class="material-symbols-outlined" aria-hidden="true">
         person_add
       </span>
-      إضافة عميل جديد
+      إضافة موكل جديد
     </a>
 
     <!-- اسم الموكل -->
@@ -460,9 +467,9 @@
     <label class="form-field">
       <span>الحالة</span>
       <select name="status">
+        <option>قضايا جديدة </option>
         <option>قيد المتابعة</option>
-        <option>تحتاج متابعة</option>
-        <option>مكتملة</option>
+        <option> قضايا مكتملة </option>
       </select>
     </label>
 

@@ -194,6 +194,11 @@ function normalizePhone(value) {
   return String(value ?? "").trim();
 }
 
+function formatCaseNumber(item) {
+  const caseNumber = String(item?.caseNumber || "").trim();
+  return caseNumber || "-";
+}
+
 function getLocalDate() {
   const now = new Date();
   const year = now.getFullYear();
@@ -675,8 +680,7 @@ function openCaseDetails(item) {
   const client = resolveClient(item);
   const clientName = client?.name || item.clientName || "-";
   const clientPhone = client?.mobile || item.clientPhone || "-";
-  const shortYear = String(item.caseYear || "").slice(-2);
-  const caseNumber = `${item.caseNumber || "-"}${shortYear ? `-${shortYear}` : ""}`;
+  const caseNumber = formatCaseNumber(item);
 
   const notes = String(item.notes || "").trim();
 
@@ -810,15 +814,14 @@ function caseMatchesClient(item, clientId, clientName = "") {
 
 function caseSearchText(item) {
   const client = resolveClient(item);
-  const shortYear = String(item.caseYear || "").slice(-2);
+  const formattedCaseNumber = formatCaseNumber(item);
   return normalizeText(
     [
       item.id,
       item.serial,
       item.caseNumber,
       item.caseYear,
-      `${item.caseNumber || ""}-${shortYear}`,
-      `${item.caseNumber || ""}/${item.caseYear || ""}`,
+      formattedCaseNumber,
       item.caseType,
       item.court,
       item.circuit,
@@ -897,8 +900,7 @@ function renderTable(items) {
 
   table.innerHTML = items
     .map((item) => {
-      const shortYear = String(item.caseYear || "").slice(-2);
-      const caseNumber = `${escapeHTML(item.caseNumber || "-")}-${escapeHTML(shortYear || "-")}`;
+      const caseNumber = escapeHTML(formatCaseNumber(item));
       const name = escapeHTML(displayClientName(item));
       const nameCell = item.clientId
         ? `<a class="client-link" href="clients.html?clientId=${encodeURIComponent(item.clientId)}" title="فتح ملف العميل">${name}</a>`
@@ -909,7 +911,7 @@ function renderTable(items) {
           <td>${nameCell}</td>
           <td>${escapeHTML(item.clientRole || "-")}</td>
           <td>${escapeHTML(String(item.registrationDate || "").replaceAll("-", "/") || "-")}</td>
-          <td class="number-cell">${escapeHTML(item.serial || "-")}</td>
+          <td class="number-cell">${escapeHTML(item.caseYear || "-")}</td>
           <td class="number-cell">${caseNumber}</td>
           <td>${escapeHTML(item.caseType || "-")}</td>
           <td>${escapeHTML(item.court || "-")}</td>
@@ -939,7 +941,7 @@ function renderCards(items) {
 
   cards.innerHTML = items
     .map((item) => {
-      const shortYear = String(item.caseYear || "").slice(-2);
+      const caseNumber = escapeHTML(formatCaseNumber(item));
       const name = escapeHTML(displayClientName(item));
       const nameMarkup = item.clientId
         ? `<a class="client-link" href="clients.html?clientId=${encodeURIComponent(item.clientId)}">${name}</a>`
@@ -952,7 +954,7 @@ function renderCards(items) {
             ${actions(item)}
           </div>
           <dl>
-            <div><dt>رقم القضية</dt><dd class="number-cell">${escapeHTML(item.caseNumber || "-")}-${escapeHTML(shortYear || "-")}</dd></div>
+            <div><dt>رقم القضية</dt><dd class="number-cell">${caseNumber}</dd></div>
             <div><dt>الحالة</dt><dd>${statusBadge(item.status)}</dd></div>
             <div><dt>نوع القضية</dt><dd>${escapeHTML(item.caseType || "-")}</dd></div>
             <div><dt>المحكمة</dt><dd>${escapeHTML(item.court || "-")}</dd></div>
